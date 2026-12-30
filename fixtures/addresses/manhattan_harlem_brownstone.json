@@ -1,0 +1,273 @@
+{
+  "address": {
+    "query": "215 W 125th St, Manhattan, NY",
+    "normalized_label": "215 WEST 125 STREET, New York, NY, USA",
+    "borough": "Manhattan",
+    "bbl": "1019310021",
+    "bin": "1058659",
+    "zip_code": "10027",
+    "community_district": "Central Harlem",
+    "coordinates": {
+      "lat": 40.809708,
+      "lon": -73.948933
+    }
+  },
+  "building": {
+    "year_built": 1971,
+    "pre_1961_lead_era": false,
+    "building_class": "O5",
+    "units_residential": 0,
+    "ejnyc_priority_area": true
+  },
+  "lead_service_line": {
+    "status": "not_lead",
+    "raw_material": "Non-Lead",
+    "record_type": "Records",
+    "city_owned": false,
+    "in_active_free_replacement_zone": false,
+    "replacement_zone_note": null,
+    "free_test_kit_url": "https://www.nyc.gov/site/dep/water/lead-in-household-plumbing.page"
+  },
+  "water_quality": {
+    "nearest_station": "30750RG",
+    "supply_system": "Distribution",
+    "latest_readings": [
+      {
+        "analyte": "Apparent Color",
+        "value": "5",
+        "units": "Color Unit",
+        "sample_datetime": "2026-12-14T12:55:00.000",
+        "site_station": "30750RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Temperature",
+        "value": "10.400",
+        "units": "C",
+        "sample_datetime": "2026-12-14T12:55:00.000",
+        "site_station": "30750RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Field pH",
+        "value": "7.290",
+        "units": "pH",
+        "sample_datetime": "2026-12-14T12:55:00.000",
+        "site_station": "30750RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Turbidity",
+        "value": "0.43",
+        "units": "NTU",
+        "sample_datetime": "2026-12-14T12:55:00.000",
+        "site_station": "30750RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Field Conductance",
+        "value": "476.0000",
+        "units": "µS/cm",
+        "sample_datetime": "2026-12-14T12:55:00.000",
+        "site_station": "30750RG",
+        "system": "Distribution"
+      }
+    ]
+  },
+  "flood_sensors": [
+    {
+      "deployment_id": "M-126th-st-7th-av-0mi140",
+      "sensor_name": "M - 126th St/7th Av",
+      "distance_meters": 71.3,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    },
+    {
+      "deployment_id": "M-morningside-av-125th-st-0mhn80",
+      "sensor_name": "M - Morningside Av/125th St",
+      "distance_meters": 458.5,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    },
+    {
+      "deployment_id": "M-hancock-pl-morningside-ave-1yjfg0",
+      "sensor_name": "M - Hancock Pl/Morningside Ave",
+      "distance_meters": 481.0,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    }
+  ],
+  "catch_basins": {
+    "nearby_count_250m": 50,
+    "nearest_unit_id": "CB101165",
+    "nearest_distance_meters": 73.7
+  },
+  "green_infrastructure": [
+    {
+      "asset_id": "142268",
+      "asset_type": "Permeable Pavers",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "P.S. 154 Harriet Tubman / New Design Middle School / M514",
+      "distance_meters": 82.9,
+      "coordinates": {
+        "lat": 40.81045,
+        "lon": -73.949035
+      }
+    },
+    {
+      "asset_id": "142267",
+      "asset_type": "Synthetic Turf Field Storage Layer",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "P.S. 154 Harriet Tubman / New Design Middle School / M514",
+      "distance_meters": 90.2,
+      "coordinates": {
+        "lat": 40.810498,
+        "lon": -73.949175
+      }
+    },
+    {
+      "asset_id": "142269",
+      "asset_type": "Permeable Pavers",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "P.S. 154 Harriet Tubman / New Design Middle School / M514",
+      "distance_meters": 98.7,
+      "coordinates": {
+        "lat": 40.810555,
+        "lon": -73.949282
+      }
+    },
+    {
+      "asset_id": "188290",
+      "asset_type": "Rain Garden",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "St. Nicholas Playground North",
+      "distance_meters": 328.4,
+      "coordinates": {
+        "lat": 40.812156,
+        "lon": -73.946751
+      }
+    },
+    {
+      "asset_id": "188292",
+      "asset_type": "Subsurface Pipe/Broken Stone",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "St. Nicholas Playground North",
+      "distance_meters": 336.5,
+      "coordinates": {
+        "lat": 40.812145,
+        "lon": -73.946563
+      }
+    }
+  ],
+  "nearest_outfall": {
+    "unit_id": "NR-1204",
+    "outfall_type": "PLANT",
+    "receiving_water": "HUDSON RIVER",
+    "treatment_plant": "NR",
+    "distance_meters": 2009.7
+  },
+  "recent_permits": [],
+  "complaints_311": {
+    "total_90d_within_400m": 76,
+    "top_complaint_types": {
+      "Noise": 45,
+      "Water Maintenance": 13,
+      "Lead": 5,
+      "Sewer Maintenance": 5,
+      "Water Quality": 3
+    }
+  },
+  "sources": [
+    {
+      "source_id": "geosearch-v2",
+      "source_name": "NYC Planning GeoSearch v2",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "64uk-42ks",
+      "source_name": "NYC PLUTO",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "jqfp-uff7",
+      "source_name": "DEP Lead Service Line Coordinates",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "bkwf-xfky",
+      "source_name": "DEP Distribution Water Quality",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 25,
+      "note": null
+    },
+    {
+      "source_id": "2w2g-fk3i",
+      "source_name": "NYCDEP Citywide Catch Basins",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 50,
+      "note": null
+    },
+    {
+      "source_id": "df32-vzax",
+      "source_name": "DEP Green Infrastructure (Point Layer)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 8,
+      "note": null
+    },
+    {
+      "source_id": "8rjn-kpsh",
+      "source_name": "DEP Citywide Outfalls",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 10,
+      "note": null
+    },
+    {
+      "source_id": "hphy-6g7m",
+      "source_name": "DEP Water & Sewer Permits",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 0,
+      "note": null
+    },
+    {
+      "source_id": "erm2-nwe9",
+      "source_name": "NYC 311 Service Requests (DEP)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 76,
+      "note": null
+    },
+    {
+      "source_id": "kb2e-tjy3",
+      "source_name": "FloodNet Sensor Deployment Metadata",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "record_count": 496,
+      "note": null
+    }
+  ]
+}

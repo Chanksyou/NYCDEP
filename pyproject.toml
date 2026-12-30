@@ -1,0 +1,46 @@
+[project]
+name = "myblock-dep"
+version = "0.1.0"
+description = "Public-facing, address-aware NYC DEP intelligence & citation-locked civic AI platform"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.9,<3.0",
+    "httpx>=0.27,<1.0",
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.32,<1.0",
+    "pyyaml>=6.0,<7.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9.0",
+    "pytest-asyncio>=0.24,<1.0",
+    "ruff>=0.8,<1.0",
+    "mypy>=1.13,<2.0",
+    "types-PyYAML>=6.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["packages/contracts/python", "."]
+testpaths = [
+    "packages/contracts/tests",
+    "services/geodata/tests",
+    "services/rules_engine/tests",
+    "services/knowledge_ai/tests",
+    "services/api/tests",
+    "evals/tests",
+]
+addopts = "-q --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "packages/contracts/python"
+ignore_missing_imports = true

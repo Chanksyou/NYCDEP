@@ -1,0 +1,273 @@
+{
+  "address": {
+    "query": "450 Union St, Brooklyn, NY",
+    "normalized_label": "450 UNION STREET, Brooklyn, NY, USA",
+    "borough": "Brooklyn",
+    "bbl": "3004380007",
+    "bin": "3000000",
+    "zip_code": "11231",
+    "community_district": "Gowanus",
+    "coordinates": {
+      "lat": 40.67954,
+      "lon": -73.98911
+    }
+  },
+  "building": {
+    "year_built": 2025,
+    "pre_1961_lead_era": false,
+    "building_class": "D7",
+    "units_residential": 158,
+    "ejnyc_priority_area": true
+  },
+  "lead_service_line": {
+    "status": "unknown",
+    "raw_material": "Non-Applicable",
+    "record_type": "Field Inspection",
+    "city_owned": false,
+    "in_active_free_replacement_zone": false,
+    "replacement_zone_note": "Expanding to Borough Park, Brooklyn in late 2026 (postcard required).",
+    "free_test_kit_url": "https://www.nyc.gov/site/dep/water/lead-in-household-plumbing.page"
+  },
+  "water_quality": {
+    "nearest_station": "25350RG",
+    "supply_system": "Distribution",
+    "latest_readings": [
+      {
+        "analyte": "Chlorine - Free Residual",
+        "value": "0.60",
+        "units": "mg/L",
+        "sample_datetime": "2026-12-14T11:53:00.000",
+        "site_station": "25350RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Field pH",
+        "value": "7.52",
+        "units": "pH",
+        "sample_datetime": "2026-12-14T11:53:00.000",
+        "site_station": "25350RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Apparent Color",
+        "value": "7",
+        "units": "Color Unit",
+        "sample_datetime": "2026-12-14T11:53:00.000",
+        "site_station": "25350RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Temperature",
+        "value": "11.1",
+        "units": "C",
+        "sample_datetime": "2026-12-14T11:53:00.000",
+        "site_station": "25350RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Field Conductance",
+        "value": "100.4",
+        "units": "µS/cm",
+        "sample_datetime": "2026-12-14T11:53:00.000",
+        "site_station": "25350RG",
+        "system": "Distribution"
+      }
+    ]
+  },
+  "flood_sensors": [
+    {
+      "deployment_id": "BK-union-st-3rd-ave-2zadgo",
+      "sensor_name": "BK - 3rd Ave/Union St",
+      "distance_meters": 347.2,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    },
+    {
+      "deployment_id": "BK-carroll-st-4th-av-0ery00",
+      "sensor_name": "BK - Carroll St/4th Av",
+      "distance_meters": 557.3,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    },
+    {
+      "deployment_id": "BK-hoyt-st-5th-st-007sk0",
+      "sensor_name": "BK - Hoyt St/5th St",
+      "distance_meters": 561.5,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    }
+  ],
+  "catch_basins": {
+    "nearby_count_250m": 50,
+    "nearest_unit_id": "CB306486",
+    "nearest_distance_meters": 52.3
+  },
+  "green_infrastructure": [
+    {
+      "asset_id": "106043",
+      "asset_type": "Porous Concrete",
+      "status": "Constructed (In Guarantee)",
+      "sewer_type": "Combined",
+      "project_name": "Gowanus Houses",
+      "distance_meters": 304.5,
+      "coordinates": {
+        "lat": 40.682261,
+        "lon": -73.988711
+      }
+    },
+    {
+      "asset_id": "106036",
+      "asset_type": "Subsurface Storage",
+      "status": "Constructed (In Guarantee)",
+      "sewer_type": "Combined",
+      "project_name": "Gowanus Houses",
+      "distance_meters": 316.3,
+      "coordinates": {
+        "lat": 40.682384,
+        "lon": -73.98908
+      }
+    },
+    {
+      "asset_id": "106042",
+      "asset_type": "Porous Concrete",
+      "status": "Constructed (In Guarantee)",
+      "sewer_type": "Combined",
+      "project_name": "Gowanus Houses",
+      "distance_meters": 342.8,
+      "coordinates": {
+        "lat": 40.682583,
+        "lon": -73.989764
+      }
+    },
+    {
+      "asset_id": "106041",
+      "asset_type": "Subsurface Storage",
+      "status": "Constructed (In Guarantee)",
+      "sewer_type": "Combined",
+      "project_name": "Gowanus Houses",
+      "distance_meters": 375.0,
+      "coordinates": {
+        "lat": 40.682899,
+        "lon": -73.988718
+      }
+    },
+    {
+      "asset_id": "104551",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "OGI Design Area 1 (RH-034)",
+      "distance_meters": 377.7,
+      "coordinates": {
+        "lat": 40.682826,
+        "lon": -73.990244
+      }
+    }
+  ],
+  "nearest_outfall": {
+    "unit_id": "RH-010",
+    "outfall_type": "CSO",
+    "receiving_water": "EAST RIVER",
+    "treatment_plant": "RH",
+    "distance_meters": 2383.9
+  },
+  "recent_permits": [],
+  "complaints_311": {
+    "total_90d_within_400m": 100,
+    "top_complaint_types": {
+      "Noise": 69,
+      "Water Maintenance": 11,
+      "Sewer Maintenance": 8,
+      "Lead": 6,
+      "Water Quality": 2
+    }
+  },
+  "sources": [
+    {
+      "source_id": "geosearch-v2",
+      "source_name": "NYC Planning GeoSearch v2",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "64uk-42ks",
+      "source_name": "NYC PLUTO",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "jqfp-uff7",
+      "source_name": "DEP Lead Service Line Coordinates",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "bkwf-xfky",
+      "source_name": "DEP Distribution Water Quality",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 25,
+      "note": null
+    },
+    {
+      "source_id": "2w2g-fk3i",
+      "source_name": "NYCDEP Citywide Catch Basins",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 50,
+      "note": null
+    },
+    {
+      "source_id": "df32-vzax",
+      "source_name": "DEP Green Infrastructure (Point Layer)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 10,
+      "note": null
+    },
+    {
+      "source_id": "8rjn-kpsh",
+      "source_name": "DEP Citywide Outfalls",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 10,
+      "note": null
+    },
+    {
+      "source_id": "hphy-6g7m",
+      "source_name": "DEP Water & Sewer Permits",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 0,
+      "note": null
+    },
+    {
+      "source_id": "erm2-nwe9",
+      "source_name": "NYC 311 Service Requests (DEP)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 100,
+      "note": null
+    },
+    {
+      "source_id": "kb2e-tjy3",
+      "source_name": "FloodNet Sensor Deployment Metadata",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "record_count": 496,
+      "note": null
+    }
+  ]
+}

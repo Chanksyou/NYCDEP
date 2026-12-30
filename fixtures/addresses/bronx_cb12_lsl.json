@@ -1,0 +1,255 @@
+{
+  "address": {
+    "query": "3915 White Plains Rd, Bronx, NY",
+    "normalized_label": "3915 WHITE PLNS ROAD, Bronx, NY, USA",
+    "borough": "Bronx",
+    "bbl": "2048240001",
+    "bin": "2062885",
+    "zip_code": "10466",
+    "community_district": "Wakefield",
+    "coordinates": {
+      "lat": 40.8863,
+      "lon": -73.861699
+    }
+  },
+  "building": {
+    "year_built": 2006,
+    "pre_1961_lead_era": false,
+    "building_class": "K1",
+    "units_residential": 0,
+    "ejnyc_priority_area": true
+  },
+  "lead_service_line": {
+    "status": "not_lead",
+    "raw_material": "Non-Lead",
+    "record_type": "Field Inspection",
+    "city_owned": false,
+    "in_active_free_replacement_zone": true,
+    "replacement_zone_note": "Active/expanding DEP free LSL replacement outreach (Bronx / CB12; postcard required).",
+    "free_test_kit_url": "https://www.nyc.gov/site/dep/water/lead-in-household-plumbing.page"
+  },
+  "water_quality": {
+    "nearest_station": "15300RG",
+    "supply_system": "Distribution",
+    "latest_readings": [
+      {
+        "analyte": "Field pH",
+        "value": "7.38",
+        "units": "pH",
+        "sample_datetime": "2026-12-14T11:31:00.000",
+        "site_station": "15300RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Apparent Color",
+        "value": "5",
+        "units": "Color Unit",
+        "sample_datetime": "2026-12-14T11:31:00.000",
+        "site_station": "15300RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Field Conductance",
+        "value": "472.0",
+        "units": "µS/cm",
+        "sample_datetime": "2026-12-14T11:31:00.000",
+        "site_station": "15300RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Temperature",
+        "value": "9.7",
+        "units": "C",
+        "sample_datetime": "2026-12-14T11:31:00.000",
+        "site_station": "15300RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Turbidity",
+        "value": "0.2",
+        "units": "NTU",
+        "sample_datetime": "2026-12-14T11:31:00.000",
+        "site_station": "15300RG",
+        "system": "Distribution"
+      }
+    ]
+  },
+  "flood_sensors": [
+    {
+      "deployment_id": "BX-wilson-ave-e-214th-st-2cap4c",
+      "sensor_name": "BX - Wilson Ave/E 214th St",
+      "distance_meters": 1443.4,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    }
+  ],
+  "catch_basins": {
+    "nearby_count_250m": 46,
+    "nearest_unit_id": "CB209562",
+    "nearest_distance_meters": 38.8
+  },
+  "green_infrastructure": [
+    {
+      "asset_id": "183294",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 53.3,
+      "coordinates": {
+        "lat": 40.885934,
+        "lon": -73.862108
+      }
+    },
+    {
+      "asset_id": "98492",
+      "asset_type": "ROWRG",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 73.2,
+      "coordinates": {
+        "lat": 40.885804,
+        "lon": -73.862271
+      }
+    },
+    {
+      "asset_id": "98490",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 107.2,
+      "coordinates": {
+        "lat": 40.88601,
+        "lon": -73.862915
+      }
+    },
+    {
+      "asset_id": "98506",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 180.0,
+      "coordinates": {
+        "lat": 40.885406,
+        "lon": -73.863484
+      }
+    },
+    {
+      "asset_id": "98502",
+      "asset_type": "ROWRG",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 187.2,
+      "coordinates": {
+        "lat": 40.885449,
+        "lon": -73.863621
+      }
+    }
+  ],
+  "nearest_outfall": {
+    "unit_id": "HP-213",
+    "outfall_type": "DIRECT",
+    "receiving_water": "BRONX RIVER",
+    "treatment_plant": "HP",
+    "distance_meters": 1099.5
+  },
+  "recent_permits": [],
+  "complaints_311": {
+    "total_90d_within_400m": 26,
+    "top_complaint_types": {
+      "Water Maintenance": 9,
+      "Noise": 7,
+      "Air Quality": 5,
+      "Lead": 3,
+      "Water Conservation": 1
+    }
+  },
+  "sources": [
+    {
+      "source_id": "geosearch-v2",
+      "source_name": "NYC Planning GeoSearch v2",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "64uk-42ks",
+      "source_name": "NYC PLUTO",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "jqfp-uff7",
+      "source_name": "DEP Lead Service Line Coordinates",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "bkwf-xfky",
+      "source_name": "DEP Distribution Water Quality",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 25,
+      "note": null
+    },
+    {
+      "source_id": "2w2g-fk3i",
+      "source_name": "NYCDEP Citywide Catch Basins",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 46,
+      "note": null
+    },
+    {
+      "source_id": "df32-vzax",
+      "source_name": "DEP Green Infrastructure (Point Layer)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 10,
+      "note": null
+    },
+    {
+      "source_id": "8rjn-kpsh",
+      "source_name": "DEP Citywide Outfalls",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 10,
+      "note": null
+    },
+    {
+      "source_id": "hphy-6g7m",
+      "source_name": "DEP Water & Sewer Permits",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 0,
+      "note": null
+    },
+    {
+      "source_id": "erm2-nwe9",
+      "source_name": "NYC 311 Service Requests (DEP)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 26,
+      "note": null
+    },
+    {
+      "source_id": "kb2e-tjy3",
+      "source_name": "FloodNet Sensor Deployment Metadata",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:46Z",
+      "record_count": 496,
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "address": {
+    "query": "59-17 Junction Blvd, Queens, NY",
+    "normalized_label": "59-17 JUNCTION BOULEVARD, South Corona, NY, USA",
+    "borough": "Queens",
+    "bbl": "4019180001",
+    "bin": "4047310",
+    "zip_code": "11373",
+    "community_district": "South Corona",
+    "coordinates": {
+      "lat": 40.734801,
+      "lon": -73.864357
+    }
+  },
+  "building": {
+    "year_built": 1970,
+    "pre_1961_lead_era": false,
+    "building_class": "O4",
+    "units_residential": 0,
+    "ejnyc_priority_area": false
+  },
+  "lead_service_line": {
+    "status": "not_lead",
+    "raw_material": "Non-Lead",
+    "record_type": "Records",
+    "city_owned": false,
+    "in_active_free_replacement_zone": false,
+    "replacement_zone_note": "Expanding to Flushing, Queens in 2026 (postcard required for non-dig parcels).",
+    "free_test_kit_url": "https://www.nyc.gov/site/dep/water/lead-in-household-plumbing.page"
+  },
+  "water_quality": {
+    "nearest_station": "41600RG",
+    "supply_system": "Distribution",
+    "latest_readings": [
+      {
+        "analyte": "Chlorine - Free Residual",
+        "value": "0.820",
+        "units": "mg/L",
+        "sample_datetime": "2026-12-14T12:56:00.000",
+        "site_station": "41600RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Temperature",
+        "value": "10.900",
+        "units": "C",
+        "sample_datetime": "2026-12-14T12:56:00.000",
+        "site_station": "41600RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Field Conductance",
+        "value": "100.7000",
+        "units": "µS/cm",
+        "sample_datetime": "2026-12-14T12:56:00.000",
+        "site_station": "41600RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Apparent Color",
+        "value": "8",
+        "units": "Color Unit",
+        "sample_datetime": "2026-12-14T12:56:00.000",
+        "site_station": "41600RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Turbidity",
+        "value": "1.01",
+        "units": "NTU",
+        "sample_datetime": "2026-12-14T12:56:00.000",
+        "site_station": "41600RG",
+        "system": "Distribution"
+      }
+    ]
+  },
+  "flood_sensors": [
+    {
+      "deployment_id": "Q-59th-ave-94th-st-2zat90",
+      "sensor_name": "Q - 59th Ave/94th St",
+      "distance_meters": 210.4,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    },
+    {
+      "deployment_id": "Q-97th-pl-christie-ave-20q200",
+      "sensor_name": "Q - 96th St/55th Ave",
+      "distance_meters": 411.6,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    },
+    {
+      "deployment_id": "Q-97th-pl-christie-ave-1z9hbc",
+      "sensor_name": "Q - Christie Ave/97th Pl",
+      "distance_meters": 632.2,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    }
+  ],
+  "catch_basins": {
+    "nearby_count_250m": 50,
+    "nearest_unit_id": "CB410652",
+    "nearest_distance_meters": 35.2
+  },
+  "green_infrastructure": [
+    {
+      "asset_id": "122642",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "DPR BB-006 Phase 1",
+      "distance_meters": 49.4,
+      "coordinates": {
+        "lat": 40.73436,
+        "lon": -73.864428
+      }
+    },
+    {
+      "asset_id": "122685",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "DPR BB-006 Phase 1",
+      "distance_meters": 133.3,
+      "coordinates": {
+        "lat": 40.733614,
+        "lon": -73.864577
+      }
+    },
+    {
+      "asset_id": "125616",
+      "asset_type": "ROWSGS",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "DPR BB-006 Phase 1",
+      "distance_meters": 142.3,
+      "coordinates": {
+        "lat": 40.733522,
+        "lon": -73.864368
+      }
+    },
+    {
+      "asset_id": "122599",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "DPR BB-006 Phase 1",
+      "distance_meters": 168.2,
+      "coordinates": {
+        "lat": 40.734293,
+        "lon": -73.866237
+      }
+    },
+    {
+      "asset_id": "122611",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "DPR BB-006 Phase 1",
+      "distance_meters": 190.0,
+      "coordinates": {
+        "lat": 40.734021,
+        "lon": -73.866363
+      }
+    }
+  ],
+  "nearest_outfall": {
+    "unit_id": "BB-353",
+    "outfall_type": "DIRECT",
+    "receiving_water": "FLUSHING CREEK",
+    "treatment_plant": "BB",
+    "distance_meters": 2824.4
+  },
+  "recent_permits": [],
+  "complaints_311": {
+    "total_90d_within_400m": 59,
+    "top_complaint_types": {
+      "Noise": 31,
+      "Sewer Maintenance": 10,
+      "Water Maintenance": 9,
+      "Industrial Waste": 4,
+      "Lead": 3
+    }
+  },
+  "sources": [
+    {
+      "source_id": "geosearch-v2",
+      "source_name": "NYC Planning GeoSearch v2",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "64uk-42ks",
+      "source_name": "NYC PLUTO",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "jqfp-uff7",
+      "source_name": "DEP Lead Service Line Coordinates",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "bkwf-xfky",
+      "source_name": "DEP Distribution Water Quality",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 25,
+      "note": null
+    },
+    {
+      "source_id": "2w2g-fk3i",
+      "source_name": "NYCDEP Citywide Catch Basins",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 50,
+      "note": null
+    },
+    {
+      "source_id": "df32-vzax",
+      "source_name": "DEP Green Infrastructure (Point Layer)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 10,
+      "note": null
+    },
+    {
+      "source_id": "8rjn-kpsh",
+      "source_name": "DEP Citywide Outfalls",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 10,
+      "note": null
+    },
+    {
+      "source_id": "hphy-6g7m",
+      "source_name": "DEP Water & Sewer Permits",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 0,
+      "note": null
+    },
+    {
+      "source_id": "erm2-nwe9",
+      "source_name": "NYC 311 Service Requests (DEP)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 59,
+      "note": null
+    },
+    {
+      "source_id": "kb2e-tjy3",
+      "source_name": "FloodNet Sensor Deployment Metadata",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:11:41Z",
+      "record_count": 496,
+      "note": null
+    }
+  ]
+}

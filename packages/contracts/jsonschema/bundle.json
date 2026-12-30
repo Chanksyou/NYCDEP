@@ -1,0 +1,1667 @@
+{
+  "$defs": {
+    "AddressResolution": {
+      "properties": {
+        "bbl": {
+          "description": "10-digit NYC Borough-Block-Lot",
+          "pattern": "^\\d{10}$",
+          "title": "Bbl",
+          "type": "string"
+        },
+        "bin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "7-digit NYC Building Identification Number",
+          "title": "Bin"
+        },
+        "borough": {
+          "$ref": "#/$defs/Borough"
+        },
+        "community_district": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Community District"
+        },
+        "coordinates": {
+          "$ref": "#/$defs/Coordinates"
+        },
+        "normalized_label": {
+          "title": "Normalized Label",
+          "type": "string"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "zip_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zip Code"
+        }
+      },
+      "required": [
+        "query",
+        "normalized_label",
+        "borough",
+        "bbl",
+        "coordinates"
+      ],
+      "title": "AddressResolution",
+      "type": "object"
+    },
+    "Borough": {
+      "enum": [
+        "Manhattan",
+        "Bronx",
+        "Brooklyn",
+        "Queens",
+        "Staten Island"
+      ],
+      "title": "Borough",
+      "type": "string"
+    },
+    "BuildingContext": {
+      "properties": {
+        "building_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Building Class"
+        },
+        "ejnyc_priority_area": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ejnyc Priority Area"
+        },
+        "pre_1961_lead_era": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pre 1961 Lead Era"
+        },
+        "units_residential": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units Residential"
+        },
+        "year_built": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year Built"
+        }
+      },
+      "title": "BuildingContext",
+      "type": "object"
+    },
+    "CatchBasinSummary": {
+      "properties": {
+        "nearby_count_250m": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Nearby Count 250M",
+          "type": "integer"
+        },
+        "nearest_distance_meters": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nearest Distance Meters"
+        },
+        "nearest_unit_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nearest Unit Id"
+        }
+      },
+      "title": "CatchBasinSummary",
+      "type": "object"
+    },
+    "Citation": {
+      "properties": {
+        "citation_id": {
+          "description": "Unique tag such as DOC:hwap-2026#eligibility",
+          "title": "Citation Id",
+          "type": "string"
+        },
+        "citation_type": {
+          "$ref": "#/$defs/CitationType"
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "verified_date": {
+          "description": "YYYY-MM-DD date last verified against official DEP",
+          "title": "Verified Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "citation_id",
+        "citation_type",
+        "title",
+        "url",
+        "verified_date"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "CitationType": {
+      "enum": [
+        "DATA",
+        "RULE",
+        "DOC"
+      ],
+      "title": "CitationType",
+      "type": "string"
+    },
+    "Complaint311Summary": {
+      "properties": {
+        "top_complaint_types": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Top Complaint Types",
+          "type": "object"
+        },
+        "total_90d_within_400m": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Total 90D Within 400M",
+          "type": "integer"
+        }
+      },
+      "title": "Complaint311Summary",
+      "type": "object"
+    },
+    "ComplianceDecision": {
+      "properties": {
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "deterministic": {
+          "default": true,
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Next Steps",
+          "type": "array"
+        },
+        "regulation_name": {
+          "title": "Regulation Name",
+          "type": "string"
+        },
+        "required_filing": {
+          "title": "Required Filing",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "thresholds_applied": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Thresholds Applied",
+          "type": "object"
+        }
+      },
+      "required": [
+        "rule_id",
+        "regulation_name",
+        "required_filing",
+        "summary"
+      ],
+      "title": "ComplianceDecision",
+      "type": "object"
+    },
+    "Coordinates": {
+      "properties": {
+        "lat": {
+          "maximum": 40.95,
+          "minimum": 40.45,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": -73.65,
+          "minimum": -74.3,
+          "title": "Lon",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "title": "Coordinates",
+      "type": "object"
+    },
+    "EligibilityOutcome": {
+      "enum": [
+        "likely_eligible",
+        "not_eligible",
+        "needs_verification"
+      ],
+      "title": "EligibilityOutcome",
+      "type": "string"
+    },
+    "EligibilityResult": {
+      "properties": {
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "deterministic": {
+          "default": true,
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "estimated_benefit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Benefit"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Next Steps",
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/EligibilityOutcome"
+        },
+        "program_name": {
+          "title": "Program Name",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "program_name",
+        "outcome",
+        "summary"
+      ],
+      "title": "EligibilityResult",
+      "type": "object"
+    },
+    "EvalCategoryScore": {
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "pass_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Pass Rate",
+          "type": "number"
+        },
+        "passed": {
+          "minimum": 0,
+          "title": "Passed",
+          "type": "integer"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "category",
+        "passed",
+        "total",
+        "pass_rate"
+      ],
+      "title": "EvalCategoryScore",
+      "type": "object"
+    },
+    "EvalSummary": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/$defs/EvalCategoryScore"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "evaluated_at_utc": {
+          "title": "Evaluated At Utc",
+          "type": "string"
+        },
+        "evaluator_model": {
+          "title": "Evaluator Model",
+          "type": "string"
+        },
+        "overall_pass_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Overall Pass Rate",
+          "type": "number"
+        },
+        "passed_cases": {
+          "minimum": 0,
+          "title": "Passed Cases",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "total_cases": {
+          "minimum": 0,
+          "title": "Total Cases",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "run_id",
+        "evaluated_at_utc",
+        "evaluator_model",
+        "total_cases",
+        "passed_cases",
+        "overall_pass_rate"
+      ],
+      "title": "EvalSummary",
+      "type": "object"
+    },
+    "FloodNetSensorSummary": {
+      "properties": {
+        "deployment_id": {
+          "title": "Deployment Id",
+          "type": "string"
+        },
+        "distance_meters": {
+          "minimum": 0,
+          "title": "Distance Meters",
+          "type": "number"
+        },
+        "elevation_offset_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elevation Offset Note"
+        },
+        "last_event_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Event Date"
+        },
+        "max_depth_inches": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Depth Inches"
+        },
+        "recent_event_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Recent Event Count",
+          "type": "integer"
+        },
+        "sensor_name": {
+          "title": "Sensor Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "deployment_id",
+        "sensor_name",
+        "distance_meters"
+      ],
+      "title": "FloodNetSensorSummary",
+      "type": "object"
+    },
+    "GreenInfraAsset": {
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "asset_type": {
+          "title": "Asset Type",
+          "type": "string"
+        },
+        "coordinates": {
+          "$ref": "#/$defs/Coordinates"
+        },
+        "distance_meters": {
+          "minimum": 0,
+          "title": "Distance Meters",
+          "type": "number"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "sewer_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sewer Type"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "asset_type",
+        "status",
+        "distance_meters",
+        "coordinates"
+      ],
+      "title": "GreenInfraAsset",
+      "type": "object"
+    },
+    "LanguageCode": {
+      "description": "NYC Local Law 30 designated citywide languages plus English.",
+      "enum": [
+        "en",
+        "es",
+        "zh-Hans",
+        "ru",
+        "bn",
+        "ht",
+        "ko",
+        "ar",
+        "ur",
+        "fr",
+        "pl"
+      ],
+      "title": "LanguageCode",
+      "type": "string"
+    },
+    "LeadServiceLineStatus": {
+      "properties": {
+        "city_owned": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "City Owned"
+        },
+        "free_test_kit_url": {
+          "default": "https://www.nyc.gov/site/dep/water/lead-in-household-plumbing.page",
+          "title": "Free Test Kit Url",
+          "type": "string"
+        },
+        "in_active_free_replacement_zone": {
+          "default": false,
+          "title": "In Active Free Replacement Zone",
+          "type": "boolean"
+        },
+        "raw_material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Material"
+        },
+        "record_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record Type"
+        },
+        "replacement_zone_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replacement Zone Note"
+        },
+        "status": {
+          "$ref": "#/$defs/LeadStatus"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "LeadServiceLineStatus",
+      "type": "object"
+    },
+    "LeadStatus": {
+      "enum": [
+        "lead",
+        "potential_lead",
+        "galvanized_requiring_replacement",
+        "unknown",
+        "not_lead"
+      ],
+      "title": "LeadStatus",
+      "type": "string"
+    },
+    "OutfallSummary": {
+      "properties": {
+        "distance_meters": {
+          "minimum": 0,
+          "title": "Distance Meters",
+          "type": "number"
+        },
+        "outfall_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outfall Type"
+        },
+        "receiving_water": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Receiving Water"
+        },
+        "treatment_plant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Treatment Plant"
+        },
+        "unit_id": {
+          "title": "Unit Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit_id",
+        "distance_meters"
+      ],
+      "title": "OutfallSummary",
+      "type": "object"
+    },
+    "PermitRecord": {
+      "properties": {
+        "application_type": {
+          "title": "Application Type",
+          "type": "string"
+        },
+        "issuance_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuance Date"
+        },
+        "permit_number": {
+          "title": "Permit Number",
+          "type": "string"
+        },
+        "request_status": {
+          "title": "Request Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "permit_number",
+        "application_type",
+        "request_status"
+      ],
+      "title": "PermitRecord",
+      "type": "object"
+    },
+    "SourceFreshness": {
+      "properties": {
+        "fetched_at_utc": {
+          "description": "ISO-8601 UTC timestamp",
+          "title": "Fetched At Utc",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "record_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Record Count",
+          "type": "integer"
+        },
+        "source_id": {
+          "description": "Dataset ID (e.g., jqfp-uff7) or upstream identifier",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_name": {
+          "title": "Source Name",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/SourceStatus"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_name",
+        "status",
+        "fetched_at_utc"
+      ],
+      "title": "SourceFreshness",
+      "type": "object"
+    },
+    "SourceStatus": {
+      "enum": [
+        "live",
+        "fixture",
+        "degraded",
+        "unavailable"
+      ],
+      "title": "SourceStatus",
+      "type": "string"
+    },
+    "Triage311Result": {
+      "properties": {
+        "action_url": {
+          "title": "Action Url",
+          "type": "string"
+        },
+        "channel_name": {
+          "title": "Channel Name",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "dep_bureau": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dep Bureau"
+        },
+        "deterministic": {
+          "default": true,
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "responsible_agency": {
+          "title": "Responsible Agency",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "urgency": {
+          "title": "Urgency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "responsible_agency",
+        "channel_name",
+        "urgency",
+        "action_url",
+        "summary"
+      ],
+      "title": "Triage311Result",
+      "type": "object"
+    },
+    "WaterQualityReading": {
+      "properties": {
+        "analyte": {
+          "title": "Analyte",
+          "type": "string"
+        },
+        "sample_datetime": {
+          "title": "Sample Datetime",
+          "type": "string"
+        },
+        "site_station": {
+          "title": "Site Station",
+          "type": "string"
+        },
+        "system": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "System"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "analyte",
+        "value",
+        "sample_datetime",
+        "site_station"
+      ],
+      "title": "WaterQualityReading",
+      "type": "object"
+    },
+    "WaterQualitySummary": {
+      "properties": {
+        "latest_readings": {
+          "items": {
+            "$ref": "#/$defs/WaterQualityReading"
+          },
+          "title": "Latest Readings",
+          "type": "array"
+        },
+        "nearest_station": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nearest Station"
+        },
+        "supply_system": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supply System"
+        }
+      },
+      "title": "WaterQualitySummary",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "models": {
+    "AddressDossier": {
+      "description": "Complete deterministic NYC DEP environmental profile for a single NYC address.",
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/AddressResolution"
+        },
+        "building": {
+          "$ref": "#/$defs/BuildingContext"
+        },
+        "catch_basins": {
+          "$ref": "#/$defs/CatchBasinSummary"
+        },
+        "complaints_311": {
+          "$ref": "#/$defs/Complaint311Summary"
+        },
+        "flood_sensors": {
+          "items": {
+            "$ref": "#/$defs/FloodNetSensorSummary"
+          },
+          "title": "Flood Sensors",
+          "type": "array"
+        },
+        "green_infrastructure": {
+          "items": {
+            "$ref": "#/$defs/GreenInfraAsset"
+          },
+          "title": "Green Infrastructure",
+          "type": "array"
+        },
+        "lead_service_line": {
+          "$ref": "#/$defs/LeadServiceLineStatus"
+        },
+        "nearest_outfall": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutfallSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recent_permits": {
+          "items": {
+            "$ref": "#/$defs/PermitRecord"
+          },
+          "title": "Recent Permits",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceFreshness"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "water_quality": {
+          "$ref": "#/$defs/WaterQualitySummary"
+        }
+      },
+      "required": [
+        "address",
+        "building",
+        "lead_service_line",
+        "water_quality",
+        "catch_basins",
+        "complaints_311"
+      ],
+      "title": "AddressDossier",
+      "type": "object"
+    },
+    "AsbestosInput": {
+      "properties": {
+        "building_built_before_1987": {
+          "default": true,
+          "title": "Building Built Before 1987",
+          "type": "boolean"
+        },
+        "disturbed_linear_feet": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Disturbed Linear Feet",
+          "type": "number"
+        },
+        "disturbed_square_feet": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Disturbed Square Feet",
+          "type": "number"
+        },
+        "exempt_activity": {
+          "default": false,
+          "title": "Exempt Activity",
+          "type": "boolean"
+        },
+        "will_disturb_acm": {
+          "title": "Will Disturb Acm",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "will_disturb_acm"
+      ],
+      "title": "AsbestosInput",
+      "type": "object"
+    },
+    "AskDEPRequest": {
+      "properties": {
+        "bbl": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{10}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbl"
+        },
+        "language": {
+          "$ref": "#/$defs/LanguageCode",
+          "default": "en"
+        },
+        "question": {
+          "maxLength": 1000,
+          "minLength": 3,
+          "title": "Question",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "title": "AskDEPRequest",
+      "type": "object"
+    },
+    "CitedAnswer": {
+      "properties": {
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "confidence_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence Score",
+          "type": "number"
+        },
+        "deterministic_rules_invoked": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/EligibilityResult"
+              },
+              {
+                "$ref": "#/$defs/ComplianceDecision"
+              },
+              {
+                "$ref": "#/$defs/Triage311Result"
+              }
+            ]
+          },
+          "title": "Deterministic Rules Invoked",
+          "type": "array"
+        },
+        "language": {
+          "$ref": "#/$defs/LanguageCode",
+          "default": "en"
+        },
+        "provider_used": {
+          "title": "Provider Used",
+          "type": "string"
+        },
+        "refusal_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Refusal Reason"
+        },
+        "refusal_triggered": {
+          "default": false,
+          "title": "Refusal Triggered",
+          "type": "boolean"
+        },
+        "verified_citations_only": {
+          "default": true,
+          "title": "Verified Citations Only",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "answer",
+        "confidence_score",
+        "provider_used"
+      ],
+      "title": "CitedAnswer",
+      "type": "object"
+    },
+    "ComplianceDecision": {
+      "properties": {
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "deterministic": {
+          "default": true,
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Next Steps",
+          "type": "array"
+        },
+        "regulation_name": {
+          "title": "Regulation Name",
+          "type": "string"
+        },
+        "required_filing": {
+          "title": "Required Filing",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "thresholds_applied": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Thresholds Applied",
+          "type": "object"
+        }
+      },
+      "required": [
+        "rule_id",
+        "regulation_name",
+        "required_filing",
+        "summary"
+      ],
+      "title": "ComplianceDecision",
+      "type": "object"
+    },
+    "EligibilityResult": {
+      "properties": {
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "deterministic": {
+          "default": true,
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "estimated_benefit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Benefit"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Next Steps",
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/EligibilityOutcome"
+        },
+        "program_name": {
+          "title": "Program Name",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "program_name",
+        "outcome",
+        "summary"
+      ],
+      "title": "EligibilityResult",
+      "type": "object"
+    },
+    "EvalSummary": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/$defs/EvalCategoryScore"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "evaluated_at_utc": {
+          "title": "Evaluated At Utc",
+          "type": "string"
+        },
+        "evaluator_model": {
+          "title": "Evaluator Model",
+          "type": "string"
+        },
+        "overall_pass_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Overall Pass Rate",
+          "type": "number"
+        },
+        "passed_cases": {
+          "minimum": 0,
+          "title": "Passed Cases",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "total_cases": {
+          "minimum": 0,
+          "title": "Total Cases",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "run_id",
+        "evaluated_at_utc",
+        "evaluator_model",
+        "total_cases",
+        "passed_cases",
+        "overall_pass_rate"
+      ],
+      "title": "EvalSummary",
+      "type": "object"
+    },
+    "HWAPInput": {
+      "properties": {
+        "has_dhe_exemption": {
+          "default": false,
+          "title": "Has Dhe Exemption",
+          "type": "boolean"
+        },
+        "has_heap_benefit": {
+          "default": false,
+          "title": "Has Heap Benefit",
+          "type": "boolean"
+        },
+        "has_sche_exemption": {
+          "default": false,
+          "title": "Has Sche Exemption",
+          "type": "boolean"
+        },
+        "has_veterans_exemption": {
+          "default": false,
+          "title": "Has Veterans Exemption",
+          "type": "boolean"
+        },
+        "owner_occupied_or_homeowner": {
+          "title": "Owner Occupied Or Homeowner",
+          "type": "boolean"
+        },
+        "residential_units": {
+          "description": "Number of dwelling units (1-4 eligible)",
+          "minimum": 1,
+          "title": "Residential Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "residential_units",
+        "owner_occupied_or_homeowner"
+      ],
+      "title": "HWAPInput",
+      "type": "object"
+    },
+    "LL35ModelCard": {
+      "description": "Structured disclosure matching NYC Local Law 35 (2022) & Local Law 188/195 (2025).",
+      "properties": {
+        "computational_architecture": {
+          "title": "Computational Architecture",
+          "type": "string"
+        },
+        "corpus_last_verified": {
+          "title": "Corpus Last Verified",
+          "type": "string"
+        },
+        "data_sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Data Sources",
+          "type": "array"
+        },
+        "human_oversight_policy": {
+          "title": "Human Oversight Policy",
+          "type": "string"
+        },
+        "known_limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Known Limitations",
+          "type": "array"
+        },
+        "latest_eval_summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvalSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "material_public_impact": {
+          "default": true,
+          "title": "Material Public Impact",
+          "type": "boolean"
+        },
+        "model_provider": {
+          "title": "Model Provider",
+          "type": "string"
+        },
+        "modification_history": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Modification History",
+          "type": "array"
+        },
+        "open_weight_compatible": {
+          "default": true,
+          "title": "Open Weight Compatible",
+          "type": "boolean"
+        },
+        "pii_stored": {
+          "default": false,
+          "title": "Pii Stored",
+          "type": "boolean"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "target_agency": {
+          "default": "NYC Department of Environmental Protection (DEP)",
+          "title": "Target Agency",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "us_data_residency": {
+          "default": true,
+          "title": "Us Data Residency",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tool_name",
+        "purpose",
+        "computational_architecture",
+        "model_provider",
+        "corpus_last_verified",
+        "human_oversight_policy"
+      ],
+      "title": "LL35ModelCard",
+      "type": "object"
+    },
+    "LeakForgivenessInput": {
+      "properties": {
+        "bill_exceeds_normal_usage": {
+          "title": "Bill Exceeds Normal Usage",
+          "type": "boolean"
+        },
+        "leak_repaired_with_proof": {
+          "title": "Leak Repaired With Proof",
+          "type": "boolean"
+        },
+        "sudden_unexpected_leak": {
+          "title": "Sudden Unexpected Leak",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sudden_unexpected_leak",
+        "leak_repaired_with_proof",
+        "bill_exceeds_normal_usage"
+      ],
+      "title": "LeakForgivenessInput",
+      "type": "object"
+    },
+    "Triage311Input": {
+      "properties": {
+        "borough": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Borough"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "is_emergency_flood_or_main_break": {
+          "default": false,
+          "title": "Is Emergency Flood Or Main Break",
+          "type": "boolean"
+        },
+        "issue_category": {
+          "description": "Free-text or structured description of the environmental/water/noise issue",
+          "title": "Issue Category",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_category"
+      ],
+      "title": "Triage311Input",
+      "type": "object"
+    },
+    "Triage311Result": {
+      "properties": {
+        "action_url": {
+          "title": "Action Url",
+          "type": "string"
+        },
+        "channel_name": {
+          "title": "Channel Name",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "dep_bureau": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dep Bureau"
+        },
+        "deterministic": {
+          "default": true,
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "responsible_agency": {
+          "title": "Responsible Agency",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "urgency": {
+          "title": "Urgency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "responsible_agency",
+        "channel_name",
+        "urgency",
+        "action_url",
+        "summary"
+      ],
+      "title": "Triage311Result",
+      "type": "object"
+    },
+    "USWRInput": {
+      "properties": {
+        "new_impervious_sqft": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "New Impervious Sqft",
+          "type": "number"
+        },
+        "soil_disturbance_sqft": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Soil Disturbance Sqft",
+          "type": "number"
+        }
+      },
+      "title": "USWRInput",
+      "type": "object"
+    }
+  },
+  "title": "MyBlockDEPContracts"
+}

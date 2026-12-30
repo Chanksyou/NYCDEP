@@ -1,0 +1,74 @@
+version: "2026.12"
+description: "Curated, version-dated official NYC DEP public policy sources for citation-locked RAG and deterministic rules."
+sources:
+  - doc_id: dep-long-range-vision-2025
+    title: "NYC DEP Long-Range Vision (2025)"
+    bureau: "Office of the Commissioner"
+    url: "https://www.nyc.gov/assets/dep/downloads/pdf/about/strategic-plan/long-range-vision-spread.pdf"
+    effective_date: "2025-06-01"
+    last_verified: "2026-12-30"
+    topics: ["strategy", "cloudburst", "drought", "net-zero", "environmental-justice"]
+
+  - doc_id: dep-lsl-plan-2025
+    title: "New York City Lead Service Line Replacement Plan (2025) & Free Replacement Expansion"
+    bureau: "Bureau of Water and Sewer Operations (BWSO)"
+    url: "https://www.nyc.gov/assets/dep/downloads/pdf/water/water-monitoring/monitoring-for-lead/lead-service-line-replacement-plan.pdf"
+    effective_date: "2025-12-19"
+    last_verified: "2026-12-30"
+    topics: ["lead", "lsl", "lcri-2027", "free-test-kit", "private-ownership"]
+
+  - doc_id: dep-financial-assistance-2026
+    title: "NYC DEP Financial Assistance Programs (HWAP, Leak Forgiveness, Meter Cap)"
+    bureau: "Bureau of Customer Services (BCS)"
+    url: "https://www.nyc.gov/site/dep/pay-my-bills/financial-assistance-programs.page"
+    effective_date: "2026-03-01"
+    last_verified: "2026-12-30"
+    topics: ["hwap", "leak-forgiveness", "water-bills", "amr-estimated-bills"]
+
+  - doc_id: dep-uswr-manual
+    title: "NYC Unified Stormwater Rule (USWR) & NYC Stormwater Manual"
+    bureau: "Bureau of Environmental Planning and Analysis (BEPA)"
+    url: "https://www.nyc.gov/site/dep/water/unified-stormwater-rule.page"
+    effective_date: "2022-02-15"
+    last_verified: "2026-12-30"
+    topics: ["uswr", "swppp", "stormwater-permits", "site-connection"]
+
+  - doc_id: dep-backflow-handbook-2026
+    title: "NYC Cross-Connection Control (Backflow Prevention) Program Handbook"
+    bureau: "Bureau of Water and Sewer Operations (BWSO)"
+    url: "https://www.nyc.gov/assets/dep/downloads/pdf/about/water-and-sewer-forms/nyc-cross-connection-backflow-prevention-handbook.pdf"
+    effective_date: "2026-01-02"
+    last_verified: "2026-12-30"
+    topics: ["backflow", "rpz", "dcv", "cross-connection"]
+
+  - doc_id: dep-asbestos-15rcny
+    title: "NYC DEP Asbestos Control Program Rules (15 RCNY Chapter 1 — ACP-5 & ACP-7)"
+    bureau: "Bureau of Environmental Compliance (BEC)"
+    url: "https://www.nyc.gov/site/dep/environment/asbestos-abatement.page"
+    effective_date: "2025-01-01"
+    last_verified: "2026-12-30"
+    topics: ["asbestos", "acp-5", "acp-7", "arts"]
+
+  - doc_id: dep-noise-rules-2026
+    title: "NYC DEP Construction Noise Mitigation Rules (2026 Update)"
+    bureau: "Bureau of Environmental Compliance (BEC)"
+    url: "https://www.nyc.gov/site/dep/environment/noise-code.page"
+    effective_date: "2026-06-04"
+    last_verified: "2026-12-30"
+    topics: ["noise", "nmp", "anmp", "construction-noise"]
+
+  - doc_id: dep-cloudburst-floodnet
+    title: "NYC DEP Cloudburst Management & FloodNet Urban Flood Monitoring"
+    bureau: "Office of the Chief Resilience Officer / BEPA"
+    url: "https://www.nyc.gov/site/dep/environment/cloudburst.page"
+    effective_date: "2026-11-30"
+    last_verified: "2026-12-30"
+    topics: ["cloudburst", "floodnet", "catch-basins", "green-infrastructure"]
+
+  - doc_id: dep-idling-air-code
+    title: "NYC DEP Citizens Air Complaint Program & Anti-Idling Law"
+    bureau: "Bureau of Environmental Compliance (BEC)"
+    url: "https://www.nyc.gov/site/dep/environment/idling-citizens-air-complaint-program.page"
+    effective_date: "2025-01-01"
+    last_verified: "2026-12-30"
+    topics: ["air-quality", "idling", "citizens-air-complaint"]

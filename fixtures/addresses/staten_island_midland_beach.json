@@ -1,0 +1,224 @@
+{
+  "address": {
+    "query": "500 Father Capodanno Blvd, Staten Island, NY",
+    "normalized_label": "17 FR CAPODANNO BOULEVARD, Staten Island, NY, USA",
+    "borough": "Staten Island",
+    "bbl": "5031210213",
+    "bin": "5101968",
+    "zip_code": "10305",
+    "community_district": "Arrochar",
+    "coordinates": {
+      "lat": 40.596216,
+      "lon": -74.062328
+    }
+  },
+  "building": {
+    "year_built": 1990,
+    "pre_1961_lead_era": false,
+    "building_class": "A5",
+    "units_residential": 1,
+    "ejnyc_priority_area": false
+  },
+  "lead_service_line": {
+    "status": "not_lead",
+    "raw_material": "Non-Lead",
+    "record_type": "Statistical Analysis/Predictive Model",
+    "city_owned": false,
+    "in_active_free_replacement_zone": false,
+    "replacement_zone_note": null,
+    "free_test_kit_url": "https://www.nyc.gov/site/dep/water/lead-in-household-plumbing.page"
+  },
+  "water_quality": {
+    "nearest_station": "52350RG",
+    "supply_system": "Distribution",
+    "latest_readings": [
+      {
+        "analyte": "Field Conductance",
+        "value": "102.3",
+        "units": "µS/cm",
+        "sample_datetime": "2026-12-14T12:11:00.000",
+        "site_station": "52350RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Apparent Color",
+        "value": "8",
+        "units": "Color Unit",
+        "sample_datetime": "2026-12-14T12:11:00.000",
+        "site_station": "52350RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Turbidity",
+        "value": "0.73",
+        "units": "NTU",
+        "sample_datetime": "2026-12-14T12:11:00.000",
+        "site_station": "52350RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Temperature",
+        "value": "12.6",
+        "units": "C",
+        "sample_datetime": "2026-12-14T12:11:00.000",
+        "site_station": "52350RG",
+        "system": "Distribution"
+      },
+      {
+        "analyte": "Chlorine - Free Residual",
+        "value": "0.26",
+        "units": "mg/L",
+        "sample_datetime": "2026-12-14T12:11:00.000",
+        "site_station": "52350RG",
+        "system": "Distribution"
+      }
+    ]
+  },
+  "flood_sensors": [
+    {
+      "deployment_id": "SI-alex-cir-doty-ave-2x8bv0",
+      "sensor_name": "SI - Doty Ave/Father Capodanno Blvd",
+      "distance_meters": 419.8,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    },
+    {
+      "deployment_id": "SI-sunnymeade-village-sand-ln-2x8c3c",
+      "sensor_name": "SI - Sand Ln/Sunnymeade Village",
+      "distance_meters": 714.8,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    },
+    {
+      "deployment_id": "SI-mclaughlin-st-agnes-pl-1aigk0",
+      "sensor_name": "SI - McLaughlin St/Agnes Pl",
+      "distance_meters": 1177.4,
+      "recent_event_count": 0,
+      "max_depth_inches": null,
+      "last_event_date": null,
+      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+    }
+  ],
+  "catch_basins": {
+    "nearby_count_250m": 24,
+    "nearest_unit_id": "CB509063",
+    "nearest_distance_meters": 20.9
+  },
+  "green_infrastructure": [
+    {
+      "asset_id": "186737",
+      "asset_type": "ROWSGS",
+      "status": "Constructed",
+      "sewer_type": "Non-combined",
+      "project_name": "DPR FY10 - Greenstreets",
+      "distance_meters": 63.7,
+      "coordinates": {
+        "lat": 40.596396,
+        "lon": -74.061611
+      }
+    }
+  ],
+  "nearest_outfall": {
+    "unit_id": "OH-849",
+    "outfall_type": "HIGHWAY",
+    "receiving_water": "GRAVESEND BAY",
+    "treatment_plant": "OH",
+    "distance_meters": 2655.8
+  },
+  "recent_permits": [],
+  "complaints_311": {
+    "total_90d_within_400m": 10,
+    "top_complaint_types": {
+      "Sewer Maintenance": 4,
+      "Air Quality": 2,
+      "Water Maintenance": 2,
+      "Noise": 2
+    }
+  },
+  "sources": [
+    {
+      "source_id": "geosearch-v2",
+      "source_name": "NYC Planning GeoSearch v2",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "64uk-42ks",
+      "source_name": "NYC PLUTO",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "jqfp-uff7",
+      "source_name": "DEP Lead Service Line Coordinates",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "bkwf-xfky",
+      "source_name": "DEP Distribution Water Quality",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 25,
+      "note": null
+    },
+    {
+      "source_id": "2w2g-fk3i",
+      "source_name": "NYCDEP Citywide Catch Basins",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 24,
+      "note": null
+    },
+    {
+      "source_id": "df32-vzax",
+      "source_name": "DEP Green Infrastructure (Point Layer)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 1,
+      "note": null
+    },
+    {
+      "source_id": "8rjn-kpsh",
+      "source_name": "DEP Citywide Outfalls",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 10,
+      "note": null
+    },
+    {
+      "source_id": "hphy-6g7m",
+      "source_name": "DEP Water & Sewer Permits",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 0,
+      "note": null
+    },
+    {
+      "source_id": "erm2-nwe9",
+      "source_name": "NYC 311 Service Requests (DEP)",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 10,
+      "note": null
+    },
+    {
+      "source_id": "kb2e-tjy3",
+      "source_name": "FloodNet Sensor Deployment Metadata",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "record_count": 496,
+      "note": null
+    }
+  ]
+}

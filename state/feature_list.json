@@ -1,0 +1,63 @@
+{
+  "project": "MyBlock DEP",
+  "stage": "Stage 0 - Foundation Freeze",
+  "policy": "ONLY a clean-context Evaluator (separate from Generator) may flip verified_by_evaluator from false to true.",
+  "features": [
+    {
+      "id": "F0-contracts",
+      "lane": "packages/contracts",
+      "title": "Frozen Pydantic v2 contracts + zero-drift TypeScript & JSON Schema codegen",
+      "implemented": true,
+      "verified_by_evaluator": false
+    },
+    {
+      "id": "F0-harness",
+      "lane": "tools",
+      "title": "Cross-vendor AGENTS.md symlinks, 5 domain skills, arch_lint.py, and 5-borough verified fixtures",
+      "implemented": true,
+      "verified_by_evaluator": false
+    },
+    {
+      "id": "F1-geodata",
+      "lane": "services/geodata",
+      "title": "Async NYC GeoSearch + Socrata SODA + FloodNet + 311 connectors with fixture/live modes and graceful degradation",
+      "implemented": false,
+      "verified_by_evaluator": false
+    },
+    {
+      "id": "F2-rules",
+      "lane": "services/rules_engine",
+      "title": "100% deterministic HWAP, Leak Forgiveness, LSL Zone, ACP-5/7, USWR, and 311 triage calculators",
+      "implemented": false,
+      "verified_by_evaluator": false
+    },
+    {
+      "id": "F3-knowledge-ai",
+      "lane": "services/knowledge_ai",
+      "title": "Citation-locked RAG, refusal guardrails, open-weight/mock provider adapter, and Local Law 30 multilingual output",
+      "implemented": false,
+      "verified_by_evaluator": false
+    },
+    {
+      "id": "F4-api-mcp",
+      "lane": "services/api",
+      "title": "Thin FastAPI gateway (/healthz, /api/v1/dossier, /api/v1/rules/*, /api/v1/ask, /api/v1/trust/ll35) + local MCP server",
+      "implemented": false,
+      "verified_by_evaluator": false
+    },
+    {
+      "id": "F5-web",
+      "lane": "apps/web",
+      "title": "Next.js + MapLibre civic UI with 5-borough demos, Building Dossier, deterministic wizards, cited chat, LL30 switcher, and LL35 Trust Drawer",
+      "implemented": false,
+      "verified_by_evaluator": false
+    },
+    {
+      "id": "F6-evals-ll35",
+      "lane": "evals",
+      "title": "50+ Anti-MyCity adversarial test suite, EJNYC fairness check, and auto-generated OTI Local Law 35 / LL 188 disclosure card",
+      "implemented": false,
+      "verified_by_evaluator": false
+    }
+  ]
+}
