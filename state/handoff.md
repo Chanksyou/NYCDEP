@@ -9,6 +9,7 @@
 - Frozen contracts: `packages/contracts/python/dep_contracts/` → auto-generated `packages/contracts/ts/schema.ts` & `jsonschema/bundle.json`.
 - Mechanical guardrails: `tools/arch_lint.py` + `Makefile`.
 - Live-verified NYC Open Data schemas & 5-borough fixtures: `fixtures/DATA_DICTIONARY.md` + `fixtures/addresses/*.json`.
+- Architecture & UI specs: `docs/architecture/ADR-001-multi-model-harness.md`, `ADR-002-efficient-data-caching.md` (3-tier SQLite WAL cache, zero scraping), `docs/design/UI_DESIGN_SYSTEM.md` (USWDS/ZoLa/ACCESS NYC tokens + LL30 RTL + LL35 Trust Drawer).
 - Official DEP corpus manifest: `corpus/manifest.yaml`.
 
 ## Next Recommended Action (Stage 1)
