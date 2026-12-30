@@ -154,9 +154,7 @@ def parse_water_quality(rows: list[dict[str, Any]], max_readings: int = 5) -> Wa
     )
 
 
-def parse_catch_basins(
-    rows: list[dict[str, Any]], lat: float, lon: float
-) -> CatchBasinSummary:
+def parse_catch_basins(rows: list[dict[str, Any]], lat: float, lon: float) -> CatchBasinSummary:
     """Parse NYCDEP Citywide Catch Basins (2w2g-fk3i) within 250m."""
     dists = sorted(
         (haversine_m(lat, lon, float(r["latitude"]), float(r["longitude"])), r.get("unitid"))
@@ -239,9 +237,19 @@ def parse_complaints_311(rows: list[dict[str, Any]]) -> Complaint311Summary:
 
 
 def parse_flood_sensors(
-    rows: list[dict[str, Any]], lat: float, lon: float, max_distance_m: float = 1500.0
+    rows: list[dict[str, Any]],
+    lat: float,
+    lon: float,
+    max_distance_m: float = 1500.0,
+    events_rows: list[dict[str, Any]] | None = None,
 ) -> list[FloodNetSensorSummary]:
-    """Parse FloodNet Sensor Deployment Metadata (kb2e-tjy3) sorted by proximity."""
+    """Parse FloodNet sensors (kb2e-tjy3) and join real flood events (aq7i-eu5q)."""
+    events_by_sensor: dict[str, list[dict[str, Any]]] = {}
+    for ev in events_rows or []:
+        sid = str(ev.get("sensor_id") or "")
+        if sid:
+            events_by_sensor.setdefault(sid, []).append(ev)
+
     sensors: list[FloodNetSensorSummary] = []
     for r in rows:
         rlat = r.get("latitude") or r.get("lat")
@@ -249,18 +257,37 @@ def parse_flood_sensors(
         if rlat is None or rlon is None:
             continue
         dist = haversine_m(lat, lon, float(rlat), float(rlon))
-        if dist <= max_distance_m:
-            sensors.append(
-                FloodNetSensorSummary(
-                    deployment_id=str(r.get("deployment_id") or r.get("sensor_id") or "FN-SENSOR"),
-                    sensor_name=str(
-                        r.get("sensor_name") or r.get("street_address") or "FloodNet Sensor"
-                    ),
-                    distance_meters=dist,
-                    elevation_offset_note=(
-                        "FloodNet measures depth directly under sensor; "
-                        "street low points may pool deeper."
-                    ),
-                )
+        if dist > max_distance_m:
+            continue
+        sid = str(r.get("sensor_id") or r.get("deployment_id") or "FN-SENSOR")
+        ev_list = events_by_sensor.get(sid, [])
+        depths = [
+            float(ev["max_depth_inches"])
+            for ev in ev_list
+            if ev.get("max_depth_inches") not in (None, "")
+        ]
+        dates = sorted(
+            (str(ev["flood_start_time"])[:10] for ev in ev_list if ev.get("flood_start_time")),
+            reverse=True,
+        )
+        delta_raw = r.get("lowest_point_height_delta_inches")
+        offset_note = (
+            f"Sensor sits {float(delta_raw):.1f} in above nearby street low point; "
+            "street pooling may run deeper."
+            if delta_raw is not None and str(delta_raw).strip() != ""
+            else "FloodNet measures depth directly under sensor; low points may pool deeper."
+        )
+        sensors.append(
+            FloodNetSensorSummary(
+                deployment_id=sid,
+                sensor_name=str(
+                    r.get("sensor_name") or r.get("street_address") or "FloodNet Sensor"
+                ),
+                distance_meters=dist,
+                recent_event_count=len(ev_list),
+                max_depth_inches=round(max(depths), 2) if depths else None,
+                last_event_date=dates[0] if dates else None,
+                elevation_offset_note=offset_note,
             )
+        )
     return sorted(sensors, key=lambda s: s.distance_meters)[:3]

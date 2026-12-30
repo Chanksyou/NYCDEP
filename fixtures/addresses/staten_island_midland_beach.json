@@ -79,10 +79,10 @@
       "deployment_id": "SI-alex-cir-doty-ave-2x8bv0",
       "sensor_name": "SI - Doty Ave/Father Capodanno Blvd",
       "distance_meters": 419.8,
-      "recent_event_count": 0,
-      "max_depth_inches": null,
-      "last_event_date": null,
-      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+      "recent_event_count": 3,
+      "max_depth_inches": 11.5,
+      "last_event_date": "2026-11-27",
+      "elevation_offset_note": "Sensor sits 11.3 in above nearby street low point; pooling may run deeper."
     },
     {
       "deployment_id": "SI-sunnymeade-village-sand-ln-2x8c3c",
@@ -91,16 +91,16 @@
       "recent_event_count": 0,
       "max_depth_inches": null,
       "last_event_date": null,
-      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+      "elevation_offset_note": "Sensor sits 11.3 in above nearby street low point; pooling may run deeper."
     },
     {
       "deployment_id": "SI-mclaughlin-st-agnes-pl-1aigk0",
       "sensor_name": "SI - McLaughlin St/Agnes Pl",
       "distance_meters": 1177.4,
-      "recent_event_count": 0,
-      "max_depth_inches": null,
-      "last_event_date": null,
-      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+      "recent_event_count": 7,
+      "max_depth_inches": 2.2,
+      "last_event_date": "2026-08-19",
+      "elevation_offset_note": "Sensor sits 14.1 in above nearby street low point; pooling may run deeper."
     }
   ],
   "catch_basins": {
@@ -123,19 +123,19 @@
     }
   ],
   "nearest_outfall": {
-    "unit_id": "OH-849",
-    "outfall_type": "HIGHWAY",
-    "receiving_water": "GRAVESEND BAY",
-    "treatment_plant": "OH",
-    "distance_meters": 2655.8
+    "unit_id": "OB-1908",
+    "outfall_type": "INLT",
+    "receiving_water": null,
+    "treatment_plant": "OB",
+    "distance_meters": 1884.0
   },
   "recent_permits": [],
   "complaints_311": {
     "total_90d_within_400m": 10,
     "top_complaint_types": {
       "Sewer Maintenance": 4,
-      "Air Quality": 2,
       "Water Maintenance": 2,
+      "Air Quality": 2,
       "Noise": 2
     }
   },
@@ -144,7 +144,7 @@
       "source_id": "geosearch-v2",
       "source_name": "NYC Planning GeoSearch v2",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 1,
       "note": null
     },
@@ -152,7 +152,7 @@
       "source_id": "64uk-42ks",
       "source_name": "NYC PLUTO",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 1,
       "note": null
     },
@@ -160,7 +160,7 @@
       "source_id": "jqfp-uff7",
       "source_name": "DEP Lead Service Line Coordinates",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 1,
       "note": null
     },
@@ -168,7 +168,7 @@
       "source_id": "bkwf-xfky",
       "source_name": "DEP Distribution Water Quality",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 25,
       "note": null
     },
@@ -176,7 +176,7 @@
       "source_id": "2w2g-fk3i",
       "source_name": "NYCDEP Citywide Catch Basins",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 24,
       "note": null
     },
@@ -184,7 +184,7 @@
       "source_id": "df32-vzax",
       "source_name": "DEP Green Infrastructure (Point Layer)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 1,
       "note": null
     },
@@ -192,7 +192,7 @@
       "source_id": "8rjn-kpsh",
       "source_name": "DEP Citywide Outfalls",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 10,
       "note": null
     },
@@ -200,7 +200,7 @@
       "source_id": "hphy-6g7m",
       "source_name": "DEP Water & Sewer Permits",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 0,
       "note": null
     },
@@ -208,7 +208,7 @@
       "source_id": "erm2-nwe9",
       "source_name": "NYC 311 Service Requests (DEP)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 10,
       "note": null
     },
@@ -216,8 +216,16 @@
       "source_id": "kb2e-tjy3",
       "source_name": "FloodNet Sensor Deployment Metadata",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:12:00Z",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
       "record_count": 496,
+      "note": null
+    },
+    {
+      "source_id": "aq7i-eu5q",
+      "source_name": "FloodNet Street Flooding Events",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T16:16:40Z",
+      "record_count": 10,
       "note": null
     }
   ]

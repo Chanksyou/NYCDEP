@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      GEODATA_MODE: ${GEODATA_MODE:-live}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      NYC_OPENDATA_APP_TOKEN: ${NYC_OPENDATA_APP_TOKEN:-}
+      OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-}
+      OPENAI_COMPAT_MODEL: ${OPENAI_COMPAT_MODEL:-}
+      OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
+      CORS_ALLOW_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      - dep_cache_data:/app/data/cache
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        BACKEND_INTERNAL_URL: http://api:8000
+    environment:
+      BACKEND_INTERNAL_URL: http://api:8000
+      NEXT_PUBLIC_USE_FIXTURES: "false"
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+volumes:
+  dep_cache_data:

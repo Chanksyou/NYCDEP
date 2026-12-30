@@ -103,10 +103,7 @@ def _build_refusal(
     rules: list[RuleOutput] | None = None,
 ) -> CitedAnswer:
     pack = get_language_pack(language)
-    answer_text = (
-        f"{pack.refusal_prefix} {message} [{citation.citation_id}]\n"
-        f"{pack.handoff_note}"
-    )
+    answer_text = f"{pack.refusal_prefix} {message} [{citation.citation_id}]\n{pack.handoff_note}"
     return CitedAnswer(
         answer=answer_text,
         language=language,
@@ -131,9 +128,7 @@ class DEPSynthesizer:
         self.retriever = retriever if retriever is not None else CorpusRetriever()
         self.provider = provider if provider is not None else get_provider()
 
-    def answer(
-        self, request: AskDEPRequest, dossier: AddressDossier | None = None
-    ) -> CitedAnswer:
+    def answer(self, request: AskDEPRequest, dossier: AddressDossier | None = None) -> CitedAnswer:
         """Answer a resident/business DEP question with strict inline citation verification."""
         guard = check_guardrails(request.question)
         if guard.refusal_triggered and guard.handoff_citation is not None:

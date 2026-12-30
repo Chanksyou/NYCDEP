@@ -1,0 +1,150 @@
+{
+  "checked_at_utc": "2026-12-30T16:17:26Z",
+  "strategy": "ADR-002 HTTP HEAD + Socrata rowsUpdatedAt metadata only (zero scraping)",
+  "corpus_docs": [
+    {
+      "doc_id": "dep-long-range-vision-2025",
+      "url": "https://www.nyc.gov/assets/dep/downloads/pdf/about/strategic-plan/long-range-vision-spread.pdf",
+      "last_verified": "2026-12-30",
+      "status_code": 200,
+      "etag": "\"6855bf4d-3062268\"",
+      "last_modified": "Fri, 20 Jun 2025 20:06:37 GMT",
+      "content_length": "50733672"
+    },
+    {
+      "doc_id": "dep-lsl-plan-2025",
+      "url": "https://www.nyc.gov/assets/dep/downloads/pdf/water/water-monitoring/monitoring-for-lead/lead-service-line-replacement-plan.pdf",
+      "last_verified": "2026-12-30",
+      "status_code": 200,
+      "etag": "\"69455dec-2a2d6a1\"",
+      "last_modified": "Fri, 19 Dec 2025 14:15:08 GMT",
+      "content_length": "44226209"
+    },
+    {
+      "doc_id": "dep-financial-assistance-2026",
+      "url": "https://www.nyc.gov/site/dep/pay-my-bills/financial-assistance-programs.page",
+      "last_verified": "2026-12-30",
+      "status_code": 200,
+      "etag": null,
+      "last_modified": null,
+      "content_length": "20"
+    },
+    {
+      "doc_id": "dep-uswr-manual",
+      "url": "https://www.nyc.gov/site/dep/water/unified-stormwater-rule.page",
+      "last_verified": "2026-12-30",
+      "status_code": 200,
+      "etag": null,
+      "last_modified": null,
+      "content_length": "20"
+    },
+    {
+      "doc_id": "dep-backflow-handbook-2026",
+      "url": "https://www.nyc.gov/assets/dep/downloads/pdf/about/water-and-sewer-forms/nyc-cross-connection-backflow-prevention-handbook.pdf",
+      "last_verified": "2026-12-30",
+      "status_code": 200,
+      "etag": "\"698f788b-8a4a7e\"",
+      "last_modified": "Fri, 13 Feb 2026 19:16:27 GMT",
+      "content_length": "9063038"
+    },
+    {
+      "doc_id": "dep-asbestos-15rcny",
+      "url": "https://www.nyc.gov/site/dep/environment/asbestos-abatement.page",
+      "last_verified": "2026-12-30",
+      "status_code": 200,
+      "etag": null,
+      "last_modified": null,
+      "content_length": "20"
+    },
+    {
+      "doc_id": "dep-noise-rules-2026",
+      "url": "https://www.nyc.gov/site/dep/environment/noise-code.page",
+      "last_verified": "2026-12-30",
+      "status_code": 200,
+      "etag": null,
+      "last_modified": null,
+      "content_length": "20"
+    },
+    {
+      "doc_id": "dep-cloudburst-floodnet",
+      "url": "https://www.nyc.gov/site/dep/environment/cloudburst.page",
+      "last_verified": "2026-12-30",
+      "status_code": 200,
+      "etag": null,
+      "last_modified": null,
+      "content_length": "20"
+    },
+    {
+      "doc_id": "dep-idling-air-code",
+      "url": "https://www.nyc.gov/site/dep/environment/idling-citizens-air-complaint-program.page",
+      "last_verified": "2026-12-30",
+      "status_code": 200,
+      "etag": null,
+      "last_modified": null,
+      "content_length": "20"
+    }
+  ],
+  "socrata_datasets": [
+    {
+      "dataset_id": "64uk-42ks",
+      "name": "NYC PLUTO",
+      "rows_updated_at": 1795476446,
+      "rows_updated_iso": "2026-11-23T23:27:26Z"
+    },
+    {
+      "dataset_id": "jqfp-uff7",
+      "name": "DEP Lead Service Line Coordinates",
+      "rows_updated_at": 1769786025,
+      "rows_updated_iso": "2026-01-30T15:13:45Z"
+    },
+    {
+      "dataset_id": "bkwf-xfky",
+      "name": "DEP Distribution Water Quality",
+      "rows_updated_at": 1797539651,
+      "rows_updated_iso": "2026-12-17T20:34:11Z"
+    },
+    {
+      "dataset_id": "2w2g-fk3i",
+      "name": "NYCDEP Citywide Catch Basins",
+      "rows_updated_at": 1766075373,
+      "rows_updated_iso": "2025-12-18T16:29:33Z"
+    },
+    {
+      "dataset_id": "df32-vzax",
+      "name": "DEP Green Infrastructure (Point Layer)",
+      "rows_updated_at": 1796239814,
+      "rows_updated_iso": "2026-12-02T19:30:14Z"
+    },
+    {
+      "dataset_id": "8rjn-kpsh",
+      "name": "DEP Citywide Outfalls",
+      "rows_updated_at": 1766071719,
+      "rows_updated_iso": "2025-12-18T15:28:39Z"
+    },
+    {
+      "dataset_id": "hphy-6g7m",
+      "name": "DEP Water & Sewer Permits",
+      "rows_updated_at": 1798567415,
+      "rows_updated_iso": "2026-12-29T18:03:35Z"
+    },
+    {
+      "dataset_id": "erm2-nwe9",
+      "name": "NYC 311 Service Requests (DEP)",
+      "rows_updated_at": 1798598044,
+      "rows_updated_iso": "2026-12-30T02:34:04Z"
+    },
+    {
+      "dataset_id": "kb2e-tjy3",
+      "name": "FloodNet Sensor Deployment Metadata",
+      "rows_updated_at": 1797343232,
+      "rows_updated_iso": "2026-12-15T14:00:32Z"
+    },
+    {
+      "dataset_id": "aq7i-eu5q",
+      "name": "FloodNet Street Flooding Events",
+      "rows_updated_at": 1797343224,
+      "rows_updated_iso": "2026-12-15T14:00:24Z"
+    }
+  ],
+  "changes_detected": []
+}

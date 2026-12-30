@@ -1,0 +1,30 @@
+name: ADR-002 Weekly DEP Freshness Monitor
+
+on:
+  schedule:
+    # Mondays at 13:00 UTC (8/9 AM ET) — lightweight metadata check, zero scraping
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check-freshness:
+    name: Check DEP Corpus HEAD & Socrata rowsUpdatedAt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync environment
+        run: uv sync --frozen
+
+      - name: Run lightweight metadata freshness monitor
+        run: |
+          uv run python tools/check_freshness.py --dry-run | tee freshness.log
+          echo "### ADR-002 Weekly NYC DEP Freshness Check" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat freshness.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

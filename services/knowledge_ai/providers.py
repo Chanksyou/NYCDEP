@@ -60,9 +60,7 @@ class DeterministicMockProvider:
                 if rule.next_steps:
                     lines.append(f"  Next step: {rule.next_steps[0]} {tag}")
             elif isinstance(rule, ComplianceDecision):
-                lines.append(
-                    f"- {pack.rule_prefix} — {rule.required_filing}: {rule.summary} {tag}"
-                )
+                lines.append(f"- {pack.rule_prefix} — {rule.required_filing}: {rule.summary} {tag}")
                 if rule.next_steps:
                     lines.append(f"  Next step: {rule.next_steps[0]} {tag}")
             elif isinstance(rule, Triage311Result):
@@ -94,8 +92,10 @@ class OpenAICompatibleProvider:
         model: str | None = None,
         timeout_seconds: float = 20.0,
     ) -> None:
-        raw_base = base_url if base_url is not None else os.getenv(
-            "LLM_BASE_URL", "http://localhost:11434/v1"
+        raw_base = (
+            base_url
+            if base_url is not None
+            else os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
         )
         self._base_url = raw_base.rstrip("/")
         self._api_key = api_key if api_key is not None else os.getenv("LLM_API_KEY", "ollama")
@@ -142,9 +142,7 @@ class OpenAICompatibleProvider:
             "Content-Type": "application/json",
         }
         with httpx.Client(timeout=self._timeout) as client:
-            resp = client.post(
-                f"{self._base_url}/chat/completions", json=payload, headers=headers
-            )
+            resp = client.post(f"{self._base_url}/chat/completions", json=payload, headers=headers)
             resp.raise_for_status()
             data = resp.json()
         return str(data["choices"][0]["message"]["content"]).strip()

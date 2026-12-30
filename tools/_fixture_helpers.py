@@ -116,3 +116,85 @@ def resolve_address(query: str, sources: list[SourceFreshness], now: str) -> Add
         community_district=props.get("neighbourhood"),
         coordinates=Coordinates(lat=round(lat, 6), lon=round(lon, 6)),
     )
+
+
+def fetch_floodnet_with_events(
+    lat: float, lon: float, sources: list[SourceFreshness], now: str
+) -> list[Any]:
+    """Fetch nearby FloodNet sensors (kb2e-tjy3) and join real storm events (aq7i-eu5q)."""
+    from dep_contracts import FloodNetSensorSummary
+
+    fn_rows = safe_fetch(
+        sources,
+        now,
+        "kb2e-tjy3",
+        "FloodNet Sensor Deployment Metadata",
+        lambda: socrata_get("kb2e-tjy3", {"$limit": 500}),
+    )
+    near_raw = sorted(
+        [
+            (
+                haversine_m(
+                    lat,
+                    lon,
+                    float(r.get("latitude") or r["lat"]),
+                    float(r.get("longitude") or r["lon"]),
+                ),
+                r,
+            )
+            for r in fn_rows
+            if (r.get("latitude") or r.get("lat")) and (r.get("longitude") or r.get("lon"))
+        ],
+        key=lambda t: t[0],
+    )
+    near_raw = [(d, r) for d, r in near_raw if d <= 1500][:3]
+    sids = [str(r.get("sensor_id") or r.get("deployment_id") or "") for _, r in near_raw if r]
+    ev_by_sid: dict[str, list[dict[str, Any]]] = {}
+    if sids:
+        quoted = ",".join(f"'{s}'" for s in sids if s)
+        ev_rows = safe_fetch(
+            sources,
+            now,
+            "aq7i-eu5q",
+            "FloodNet Street Flooding Events",
+            lambda: socrata_get(
+                "aq7i-eu5q",
+                {
+                    "$select": "sensor_id,flood_start_time,max_depth_inches",
+                    "$where": f"sensor_id in({quoted})",
+                    "$order": "flood_start_time DESC",
+                    "$limit": 200,
+                },
+            ),
+        )
+        for ev in ev_rows:
+            ev_by_sid.setdefault(str(ev.get("sensor_id") or ""), []).append(ev)
+
+    out: list[FloodNetSensorSummary] = []
+    for dist, r in near_raw:
+        sid = str(r.get("sensor_id") or r.get("deployment_id") or "FN-SENSOR")
+        evs = ev_by_sid.get(sid, [])
+        depths = [float(e["max_depth_inches"]) for e in evs if e.get("max_depth_inches")]
+        dates = sorted(
+            (str(e["flood_start_time"])[:10] for e in evs if e.get("flood_start_time")),
+            reverse=True,
+        )
+        delta = r.get("lowest_point_height_delta_inches")
+        note = (
+            f"Sensor sits {float(delta):.1f} in above nearby street low point; "
+            "pooling may run deeper."
+            if delta not in (None, "")
+            else "FloodNet measures depth under sensor; low points may pool deeper."
+        )
+        out.append(
+            FloodNetSensorSummary(
+                deployment_id=sid,
+                sensor_name=str(r.get("sensor_name") or "FloodNet Sensor"),
+                distance_meters=dist,
+                recent_event_count=len(evs),
+                max_depth_inches=round(max(depths), 2) if depths else None,
+                last_event_date=dates[0] if dates else None,
+                elevation_offset_note=note,
+            )
+        )
+    return out

@@ -133,9 +133,7 @@ class TestAntiMyCityGuardrailsAndMultilingual:
             ),
         ],
     )
-    def test_out_of_scope_and_injection_refusals(
-        self, question: str, expected_reason: str
-    ) -> None:
+    def test_out_of_scope_and_injection_refusals(self, question: str, expected_reason: str) -> None:
         synth = DEPSynthesizer()
         ans = synth.answer(AskDEPRequest(question=question))
         assert ans.refusal_triggered is True

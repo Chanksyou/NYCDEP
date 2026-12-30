@@ -30,7 +30,13 @@ make check-all && make dev-smoke
 uv run python evals/runner.py
 uv run python governance/generate_ll35.py
 
-# 3. Boot FastAPI backend (:8000) and Next.js civic UI (:3000)
-PYTHONPATH=packages/contracts/python:. uv run uvicorn services.api.main:app --port 8000
+# 3. Run ADR-002 zero-scraping freshness check (HTTP HEAD + Socrata rowsUpdatedAt)
+uv run python tools/check_freshness.py
+
+# 4. Run full stack with one command via Docker Compose (live NYC Open Data + persistent SQLite WAL cache)
+docker compose up --build
+
+# Or run locally without Docker:
+PYTHONPATH=packages/contracts/python:. GEODATA_MODE=live uv run uvicorn services.api.main:app --port 8000
 cd apps/web && npm install && npm run dev
 ```

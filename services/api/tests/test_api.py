@@ -152,9 +152,7 @@ def test_trust_ll35_enriches_eval_summary_and_cache(tmp_path: Path) -> None:
         total_cases=52,
         passed_cases=52,
         overall_pass_rate=1.0,
-        categories=[
-            EvalCategoryScore(category="anti_mycity", passed=52, total=52, pass_rate=1.0)
-        ],
+        categories=[EvalCategoryScore(category="anti_mycity", passed=52, total=52, pass_rate=1.0)],
     )
     eval_file.write_text(sample_eval.model_dump_json(), encoding="utf-8")
 

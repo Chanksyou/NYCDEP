@@ -76,10 +76,14 @@ def route_deterministic_rules(
         for tok in ("hwap", "home water assistance", "water bill credit", "sche", "dhe", "heap")
     ):
         unit_match = _UNITS_RE.search(q)
-        units = int(unit_match.group(1)) if unit_match else (
-            dossier.building.units_residential
-            if dossier and dossier.building.units_residential
-            else 1
+        units = (
+            int(unit_match.group(1))
+            if unit_match
+            else (
+                dossier.building.units_residential
+                if dossier and dossier.building.units_residential
+                else 1
+            )
         )
         is_renter = any(tok in q for tok in ("renter", "tenant", "renting"))
         results.append(

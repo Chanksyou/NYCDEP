@@ -219,3 +219,37 @@ class TestFixturesAndLiveDegradation:
             # Only the previously failed 311 endpoint should be retried on warm cache
             assert len(calls) - calls_before == 1
         cache.close()
+
+
+def test_parse_flood_sensors_joins_events_and_elevation_delta() -> None:
+    from ..parsers import parse_flood_sensors
+
+    sensors = [
+        {
+            "sensor_id": "BK-union-st-1",
+            "sensor_name": "BK - Union St/Nevins St",
+            "latitude": "40.6775",
+            "longitude": "-73.9875",
+            "lowest_point_height_delta_inches": "7.09",
+        }
+    ]
+    events = [
+        {
+            "sensor_id": "BK-union-st-1",
+            "flood_start_time": "2026-10-30T14:20:00.000",
+            "max_depth_inches": "9.57",
+        },
+        {
+            "sensor_id": "BK-union-st-1",
+            "flood_start_time": "2026-08-19T11:05:00.000",
+            "max_depth_inches": "3.12",
+        },
+    ]
+    parsed = parse_flood_sensors(sensors, 40.6774, -73.9874, events_rows=events)
+    assert len(parsed) == 1
+    assert parsed[0].deployment_id == "BK-union-st-1"
+    assert parsed[0].recent_event_count == 2
+    assert parsed[0].max_depth_inches == 9.57
+    assert parsed[0].last_event_date == "2026-10-30"
+    assert parsed[0].elevation_offset_note is not None
+    assert "7.1 in" in parsed[0].elevation_offset_note

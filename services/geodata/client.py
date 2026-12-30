@@ -40,6 +40,7 @@ from .queries import (
     SOCRATA_SELECTS,
     SOCRATA_VIEW_META_URL,
     build_dossier_query_specs,
+    build_flood_events_params,
 )
 
 
@@ -191,9 +192,7 @@ class GeoDataClient:
                 results.append(parsed)
         return results or search_fixture_addresses(query, limit=limit)
 
-    async def get_dossier(
-        self, query: str | None = None, bbl: str | None = None
-    ) -> AddressDossier:
+    async def get_dossier(self, query: str | None = None, bbl: str | None = None) -> AddressDossier:
         """Assemble an AddressDossier in fixture or live mode with partial degradation."""
         if self.mode == "fixture":
             if bbl:
@@ -254,6 +253,20 @@ class GeoDataClient:
         rows_list = [r for r, _ in fetched]
         sources = [geo_src, *(s for _, s in fetched)]
 
+        nearby_sensors = parse_flood_sensors(rows_list[8], lat, lon)
+        if nearby_sensors:
+            sids = [s.deployment_id for s in nearby_sensors]
+            ev_rows, ev_src = await self._fetch_cached_source(
+                f"floodnet:events:{','.join(sorted(sids))}",
+                "aq7i-eu5q",
+                "FloodNet Street Flooding Events",
+                SOCRATA_RESOURCE_URL.format(dataset_id="aq7i-eu5q"),
+                build_flood_events_params(sids),
+                [],
+            )
+            sources.append(ev_src)
+            nearby_sensors = parse_flood_sensors(rows_list[8], lat, lon, events_rows=ev_rows)
+
         return AddressDossier(
             address=addr,
             building=parse_pluto(rows_list[0]),
@@ -264,7 +277,7 @@ class GeoDataClient:
             nearest_outfall=parse_outfall(rows_list[5], lat, lon),
             recent_permits=parse_permits(rows_list[6]),
             complaints_311=parse_complaints_311(rows_list[7]),
-            flood_sensors=parse_flood_sensors(rows_list[8], lat, lon),
+            flood_sensors=nearby_sensors,
             sources=sources,
         )
 

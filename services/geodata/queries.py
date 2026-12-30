@@ -23,8 +23,20 @@ SOCRATA_SELECTS: dict[str, str] = {
     "8rjn-kpsh": "unitid,outfall_ty,receiving_,treatment_,latitude,longitude",
     "hphy-6g7m": "permitnumber,applicationtype,requeststatus,issuancedate",
     "erm2-nwe9": "unique_key,created_date,complaint_type",
-    "kb2e-tjy3": "deployment_id,sensor_name,latitude,longitude",
+    "kb2e-tjy3": "sensor_id,sensor_name,latitude,longitude,lowest_point_height_delta_inches",
+    "aq7i-eu5q": "sensor_id,flood_start_time,max_depth_inches",
 }
+
+
+def build_flood_events_params(sensor_ids: list[str]) -> dict[str, Any]:
+    """Build targeted Socrata query fetching recent FloodNet events for specific sensor IDs."""
+    quoted = ",".join(f"'{sid.replace(chr(39), '')}'" for sid in sensor_ids if sid)
+    return {
+        "$select": SOCRATA_SELECTS["aq7i-eu5q"],
+        "$where": f"sensor_id in({quoted})",
+        "$order": "flood_start_time DESC",
+        "$limit": 200,
+    }
 
 
 def build_dossier_query_specs(

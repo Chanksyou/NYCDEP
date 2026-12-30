@@ -82,25 +82,25 @@
       "recent_event_count": 0,
       "max_depth_inches": null,
       "last_event_date": null,
-      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+      "elevation_offset_note": "Sensor sits 7.7 in above nearby street low point; pooling may run deeper."
     },
     {
       "deployment_id": "BK-carroll-st-4th-av-0ery00",
       "sensor_name": "BK - Carroll St/4th Av",
       "distance_meters": 557.3,
-      "recent_event_count": 0,
-      "max_depth_inches": null,
-      "last_event_date": null,
-      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+      "recent_event_count": 13,
+      "max_depth_inches": 35.94,
+      "last_event_date": "2026-08-23",
+      "elevation_offset_note": "Sensor sits 5.7 in above nearby street low point; pooling may run deeper."
     },
     {
       "deployment_id": "BK-hoyt-st-5th-st-007sk0",
       "sensor_name": "BK - Hoyt St/5th St",
       "distance_meters": 561.5,
-      "recent_event_count": 0,
-      "max_depth_inches": null,
-      "last_event_date": null,
-      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+      "recent_event_count": 31,
+      "max_depth_inches": 10.35,
+      "last_event_date": "2026-11-12",
+      "elevation_offset_note": "Sensor sits 23.5 in above nearby street low point; pooling may run deeper."
     }
   ],
   "catch_basins": {
@@ -193,7 +193,7 @@
       "source_id": "geosearch-v2",
       "source_name": "NYC Planning GeoSearch v2",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 1,
       "note": null
     },
@@ -201,7 +201,7 @@
       "source_id": "64uk-42ks",
       "source_name": "NYC PLUTO",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 1,
       "note": null
     },
@@ -209,7 +209,7 @@
       "source_id": "jqfp-uff7",
       "source_name": "DEP Lead Service Line Coordinates",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 1,
       "note": null
     },
@@ -217,7 +217,7 @@
       "source_id": "bkwf-xfky",
       "source_name": "DEP Distribution Water Quality",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 25,
       "note": null
     },
@@ -225,7 +225,7 @@
       "source_id": "2w2g-fk3i",
       "source_name": "NYCDEP Citywide Catch Basins",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 50,
       "note": null
     },
@@ -233,7 +233,7 @@
       "source_id": "df32-vzax",
       "source_name": "DEP Green Infrastructure (Point Layer)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 10,
       "note": null
     },
@@ -241,7 +241,7 @@
       "source_id": "8rjn-kpsh",
       "source_name": "DEP Citywide Outfalls",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 10,
       "note": null
     },
@@ -249,7 +249,7 @@
       "source_id": "hphy-6g7m",
       "source_name": "DEP Water & Sewer Permits",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 0,
       "note": null
     },
@@ -257,7 +257,7 @@
       "source_id": "erm2-nwe9",
       "source_name": "NYC 311 Service Requests (DEP)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 100,
       "note": null
     },
@@ -265,8 +265,16 @@
       "source_id": "kb2e-tjy3",
       "source_name": "FloodNet Sensor Deployment Metadata",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:52Z",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
       "record_count": 496,
+      "note": null
+    },
+    {
+      "source_id": "aq7i-eu5q",
+      "source_name": "FloodNet Street Flooding Events",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "record_count": 44,
       "note": null
     }
   ]

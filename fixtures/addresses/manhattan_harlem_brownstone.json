@@ -79,10 +79,10 @@
       "deployment_id": "M-126th-st-7th-av-0mi140",
       "sensor_name": "M - 126th St/7th Av",
       "distance_meters": 71.3,
-      "recent_event_count": 0,
-      "max_depth_inches": null,
-      "last_event_date": null,
-      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+      "recent_event_count": 10,
+      "max_depth_inches": 2.99,
+      "last_event_date": "2026-09-10",
+      "elevation_offset_note": "Sensor sits 10.0 in above nearby street low point; pooling may run deeper."
     },
     {
       "deployment_id": "M-morningside-av-125th-st-0mhn80",
@@ -91,22 +91,22 @@
       "recent_event_count": 0,
       "max_depth_inches": null,
       "last_event_date": null,
-      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+      "elevation_offset_note": "Sensor sits 10.4 in above nearby street low point; pooling may run deeper."
     },
     {
       "deployment_id": "M-hancock-pl-morningside-ave-1yjfg0",
       "sensor_name": "M - Hancock Pl/Morningside Ave",
       "distance_meters": 481.0,
-      "recent_event_count": 0,
-      "max_depth_inches": null,
-      "last_event_date": null,
-      "elevation_offset_note": "FloodNet measures depth directly under sensor; street low points may pool deeper."
+      "recent_event_count": 9,
+      "max_depth_inches": 4.76,
+      "last_event_date": "2026-11-06",
+      "elevation_offset_note": "Sensor sits 9.6 in above nearby street low point; pooling may run deeper."
     }
   ],
   "catch_basins": {
     "nearby_count_250m": 50,
-    "nearest_unit_id": "CB101165",
-    "nearest_distance_meters": 73.7
+    "nearest_unit_id": "CB100897",
+    "nearest_distance_meters": 38.7
   },
   "green_infrastructure": [
     {
@@ -171,11 +171,11 @@
     }
   ],
   "nearest_outfall": {
-    "unit_id": "NR-1204",
-    "outfall_type": "PLANT",
-    "receiving_water": "HUDSON RIVER",
-    "treatment_plant": "NR",
-    "distance_meters": 2009.7
+    "unit_id": "WIM-038",
+    "outfall_type": "CSO",
+    "receiving_water": "HARLEM RIVER",
+    "treatment_plant": "WI",
+    "distance_meters": 1250.8
   },
   "recent_permits": [],
   "complaints_311": {
@@ -183,9 +183,9 @@
     "top_complaint_types": {
       "Noise": 45,
       "Water Maintenance": 13,
-      "Lead": 5,
       "Sewer Maintenance": 5,
-      "Water Quality": 3
+      "Lead": 5,
+      "Water Conservation": 3
     }
   },
   "sources": [
@@ -193,7 +193,7 @@
       "source_id": "geosearch-v2",
       "source_name": "NYC Planning GeoSearch v2",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 1,
       "note": null
     },
@@ -201,7 +201,7 @@
       "source_id": "64uk-42ks",
       "source_name": "NYC PLUTO",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 1,
       "note": null
     },
@@ -209,7 +209,7 @@
       "source_id": "jqfp-uff7",
       "source_name": "DEP Lead Service Line Coordinates",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 1,
       "note": null
     },
@@ -217,7 +217,7 @@
       "source_id": "bkwf-xfky",
       "source_name": "DEP Distribution Water Quality",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 25,
       "note": null
     },
@@ -225,7 +225,7 @@
       "source_id": "2w2g-fk3i",
       "source_name": "NYCDEP Citywide Catch Basins",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 50,
       "note": null
     },
@@ -233,7 +233,7 @@
       "source_id": "df32-vzax",
       "source_name": "DEP Green Infrastructure (Point Layer)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 8,
       "note": null
     },
@@ -241,7 +241,7 @@
       "source_id": "8rjn-kpsh",
       "source_name": "DEP Citywide Outfalls",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 10,
       "note": null
     },
@@ -249,7 +249,7 @@
       "source_id": "hphy-6g7m",
       "source_name": "DEP Water & Sewer Permits",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 0,
       "note": null
     },
@@ -257,7 +257,7 @@
       "source_id": "erm2-nwe9",
       "source_name": "NYC 311 Service Requests (DEP)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 76,
       "note": null
     },
@@ -265,8 +265,16 @@
       "source_id": "kb2e-tjy3",
       "source_name": "FloodNet Sensor Deployment Metadata",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T15:11:56Z",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
       "record_count": 496,
+      "note": null
+    },
+    {
+      "source_id": "aq7i-eu5q",
+      "source_name": "FloodNet Street Flooding Events",
+      "status": "fixture",
+      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "record_count": 19,
       "note": null
     }
   ]

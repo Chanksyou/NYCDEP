@@ -48,8 +48,7 @@ LANGUAGE_PACKS: dict[LanguageCode, LanguagePack] = {
         name="简体中文",
         rtl=False,
         answer_header=(
-            "经核实的 NYC DEP 官方指引"
-            "（保留 ACP-5、ACP-7、HWAP、311、SWPPP 等官方名称）："
+            "经核实的 NYC DEP 官方指引（保留 ACP-5、ACP-7、HWAP、311、SWPPP 等官方名称）："
         ),
         rule_prefix="官方规则判定",
         data_prefix="地址记录",
@@ -95,8 +94,7 @@ LANGUAGE_PACKS: dict[LanguageCode, LanguagePack] = {
         name="한국어",
         rtl=False,
         answer_header=(
-            "검증된 NYC DEP 공식 안내"
-            "(ACP-5, ACP-7, HWAP, 311, SWPPP 공식 양식명 유지):"
+            "검증된 NYC DEP 공식 안내(ACP-5, ACP-7, HWAP, 311, SWPPP 공식 양식명 유지):"
         ),
         rule_prefix="공식 DEP 규정 판정",
         data_prefix="주소 기록",

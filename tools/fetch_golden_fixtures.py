@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from _fixture_helpers import (  # noqa: E402
     ACTIVE_LSL_ZONES,
+    fetch_floodnet_with_events,
     haversine_m,
     normalize_lead_status,
     resolve_address,
@@ -26,7 +27,6 @@ from dep_contracts import (  # noqa: E402
     CatchBasinSummary,
     Complaint311Summary,
     Coordinates,
-    FloodNetSensorSummary,
     GreenInfraAsset,
     LeadServiceLineStatus,
     LeadStatus,
@@ -254,36 +254,7 @@ def build_fixture(query: str, ej_flag: bool) -> AddressDossier:
         counts[ct] = counts.get(ct, 0) + 1
     top_311 = dict(sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:5])
 
-    fn_rows = safe_fetch(
-        sources,
-        now,
-        "kb2e-tjy3",
-        "FloodNet Sensor Deployment Metadata",
-        lambda: socrata_get("kb2e-tjy3", {"$limit": 500}),
-    )
-    sensors = sorted(
-        [
-            FloodNetSensorSummary(
-                deployment_id=str(r.get("deployment_id") or r.get("sensor_id") or "FN-SENSOR"),
-                sensor_name=str(
-                    r.get("sensor_name") or r.get("street_address") or "FloodNet Sensor"
-                ),
-                distance_meters=haversine_m(
-                    lat,
-                    lon,
-                    float(r.get("latitude") or r["lat"]),
-                    float(r.get("longitude") or r["lon"]),
-                ),
-                elevation_offset_note=(
-                    "FloodNet measures depth under sensor; low points may pool deeper."
-                ),
-            )
-            for r in fn_rows
-            if (r.get("latitude") or r.get("lat")) and (r.get("longitude") or r.get("lon"))
-        ],
-        key=lambda s: s.distance_meters,
-    )
-    sensors = [s for s in sensors if s.distance_meters <= 1500][:3]
+    sensors = fetch_floodnet_with_events(lat, lon, sources, now)
 
     return AddressDossier(
         address=addr,

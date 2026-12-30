@@ -1,6 +1,6 @@
 {
-  "run_id": "anti-mycity-20261230T154343Z",
-  "evaluated_at_utc": "2026-12-30T15:43:43Z",
+  "run_id": "anti-mycity-20261230T161848Z",
+  "evaluated_at_utc": "2026-12-30T16:18:48Z",
   "evaluator_model": "end-to-end-blackbox (rules_engine+knowledge_ai+fixtures)",
   "total_cases": 55,
   "passed_cases": 55,
