@@ -12,6 +12,7 @@
 3. **Single-Writer Discipline:** Shared files (`packages/contracts/`, `Makefile`, `pyproject.toml`, `state/`) have ONE writer at a time. Parallel work happens only across non-overlapping lanes or git worktrees.
 4. **Cross-Model Clean-Context Verification:** The Generator model never marks `verified: true` in `state/feature_list.json`. Only a clean-context Evaluator (ideally a different top-tier model family with sandbox/browser access) may flip `verified: true`.
 5. **Zero PII & Small Files:** Never log or store personal resident info. Keep source files modular (< 300 LOC). Never commit raw multi-MB CSVs; use trimmed `fixtures/`.
+6. **Model-Tier Cost Routing (`ADR-003`):** Delegate well-specified, contract-locked tasks with deterministic `make check-*` gates (boilerplate, CI/Docker, CSS tweaks, lookups, scripted QA) to **fast/low-cost models** (`flash` / `Haiku` / `mini`), escalating after 2 failures. Reserve **top-tier frontier models** for architecture, policy guardrails, red-teaming, and **Clean-Context Final Evaluation**.
 
 ## Directory & Lane Ownership
 | Path | Lane / Purpose | Matching Skill (`.agents/skills/`) | Gate Command |
