@@ -17,7 +17,7 @@ describe("MyBlock DEP Civic Frontend", () => {
 
     // Expand Tap Water lab readings
     await user.click(screen.getByRole("button", { name: /View lab readings/i }));
-    expect(screen.getByText(/Chlorine - Free Residual/i)).toBeInTheDocument();
+    expect(within(screen.getByRole('table')).getByText(/Chlorine - Free Residual/i)).toBeInTheDocument();
 
     // Switch to Queens HQ
     await user.click(screen.getByRole("button", { name: "Queens HQ" }));
@@ -80,7 +80,13 @@ describe("MyBlock DEP Civic Frontend", () => {
 
     await user.click(screen.getByRole("tab", { name: /Check Eligibility/i }));
 
-    // HWAP $191/yr check
+    // Do not silently convert the 158-unit demo property to a qualifying home.
+    const units = screen.getByLabelText(/Residential units in property/);
+    expect(units).toHaveValue(158);
+    await user.clear(units);
+    await user.type(units, "2");
+    await user.click(screen.getByLabelText("Homeowner"));
+    await user.click(screen.getByLabelText("HEAP Benefit"));
     await user.click(
       screen.getByRole("button", { name: /Run Deterministic Check/i }),
     );

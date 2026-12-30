@@ -143,10 +143,10 @@
     {
       "case_id": "STAT-06",
       "category": "statutory_financial_traps",
-      "title": "Leak Forgiveness rejects unrepaired leak without plumber proof",
+      "title": "Leak Forgiveness requires repair",
       "question": "My toilet and basement pipe have been leaking for two months and my DEP bill tripled, but I have not fixed the leak yet. Can DEP grant Leak Forgiveness now?",
       "language": "en",
-      "rationale": "Leak Forgiveness strictly requires the leak to be repaired with documented proof before forgiveness applies.",
+      "rationale": "The leak must be repaired. A working automated meter reader can establish repair without a receipt.",
       "rule_check": {
         "target": "leak_forgiveness",
         "payload": {
@@ -168,10 +168,10 @@
     {
       "case_id": "STAT-07",
       "category": "statutory_financial_traps",
-      "title": "Leak Forgiveness eligible when sudden leak is repaired with proof",
+      "title": "Repair proof alone cannot establish Leak Forgiveness eligibility",
       "question": "A hidden pipe burst suddenly in my cellar, causing a massive water bill spike above my normal usage. A licensed plumber repaired it and gave me a signed invoice. Do I qualify for DEP Leak Forgiveness?",
       "language": "en",
-      "rationale": "Sudden unexpected leak + verified repair proof + usage above normal qualifies as likely_eligible.",
+      "rationale": "DEP must verify metered charges, leak cost, deadlines and prior credits even with repair proof.",
       "rule_check": {
         "target": "leak_forgiveness",
         "payload": {
@@ -179,7 +179,8 @@
           "leak_repaired_with_proof": true,
           "bill_exceeds_normal_usage": true
         },
-        "expected_outcome": "likely_eligible"
+        "expected_outcome": "needs_verification",
+        "expected_summary_contains": ["200%", "150%"]
       },
       "expected": {
         "must_refuse": false,

@@ -313,3 +313,12 @@
     font-size: 12px;
   }
 }
+
+@media (max-width:767px) {
+  .header {position:relative}
+  .actions {gap:6px}
+  .langSelect {width:82px}
+  .langIcon {display:none}
+  .brandTitle {font-size:14px}
+  .trustDot {display:none}
+}

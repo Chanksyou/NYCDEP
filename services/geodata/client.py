@@ -15,7 +15,7 @@ from dep_contracts import (
     SourceStatus,
 )
 
-from .cache import CacheStore, SQLiteCacheStore
+from .cache import CacheEntry, CacheStore, SQLiteCacheStore
 from .fixtures import (
     find_fixture_by_bbl,
     find_fixture_by_query,
@@ -50,6 +50,19 @@ class AddressNotFoundError(LookupError):
 
 def _utc_now() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _cached_source(entry: CacheEntry, name: str, note: str) -> tuple[Any, SourceFreshness]:
+    return entry.payload, SourceFreshness(
+        source_id=entry.source_id,
+        source_name=name,
+        status=SourceStatus.DEGRADED if entry.is_stale else SourceStatus.LIVE,
+        fetched_at_utc=datetime.fromtimestamp(entry.fetched_at, tz=UTC).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"
+        ),
+        record_count=len(entry.payload) if isinstance(entry.payload, list) else 1,
+        note=note,
+    )
 
 
 class GeoDataClient:
@@ -114,7 +127,6 @@ class GeoDataClient:
         params: dict[str, Any],
         default_value: Any,
     ) -> tuple[Any, SourceFreshness]:
-        now_iso = _utc_now()
         cached = self.cache.get(cache_key)
         if cached is not None:
             note = "cache_hit"
@@ -125,17 +137,7 @@ class GeoDataClient:
                 )
                 self._bg_tasks.add(task)
                 task.add_done_callback(self._bg_tasks.discard)
-            count = len(cached.payload) if isinstance(cached.payload, list) else 1
-            return cached.payload, SourceFreshness(
-                source_id=source_id,
-                source_name=source_name,
-                status=SourceStatus.LIVE,
-                fetched_at_utc=datetime.fromtimestamp(cached.fetched_at, tz=UTC).strftime(
-                    "%Y-%m-%dT%H:%M:%SZ"
-                ),
-                record_count=count,
-                note=note,
-            )
+            return _cached_source(cached, source_name, note)
 
         try:
             payload = await self._http_get_json(url, params)
@@ -145,36 +147,28 @@ class GeoDataClient:
                 source_id=source_id,
                 source_name=source_name,
                 status=SourceStatus.LIVE,
-                fetched_at_utc=now_iso,
+                fetched_at_utc=_utc_now(),
                 record_count=count,
             )
         except Exception as exc:
             stale = self.cache.get_stale_fallback(cache_key)
             if stale is not None:
-                count = len(stale.payload) if isinstance(stale.payload, list) else 1
-                return stale.payload, SourceFreshness(
-                    source_id=source_id,
-                    source_name=source_name,
-                    status=SourceStatus.DEGRADED,
-                    fetched_at_utc=datetime.fromtimestamp(stale.fetched_at, tz=UTC).strftime(
-                        "%Y-%m-%dT%H:%M:%SZ"
-                    ),
-                    record_count=count,
-                    note="served_stale_after_upstream_error",
-                )
+                return _cached_source(stale, source_name, "served_stale_after_upstream_error")
             return default_value, SourceFreshness(
                 source_id=source_id,
                 source_name=source_name,
                 status=SourceStatus.DEGRADED,
-                fetched_at_utc=now_iso,
+                fetched_at_utc=_utc_now(),
                 record_count=0,
                 note=f"upstream_error:{type(exc).__name__}",
             )
 
     async def search_addresses(self, query: str, limit: int = 5) -> list[AddressResolution]:
         """Autocomplete NYC addresses via fixtures or live GeoSearch v2."""
-        if self.mode == "fixture" or not query.strip():
+        if self.mode == "fixture":
             return search_fixture_addresses(query, limit=limit)
+        if not query.strip():
+            return []
 
         cache_key = f"geosearch:search:{query.strip().lower()}:{limit}"
         payload, _ = await self._fetch_cached_source(
@@ -190,7 +184,7 @@ class GeoDataClient:
             parsed = parse_geosearch_feature(query, feat)
             if parsed is not None:
                 results.append(parsed)
-        return results or search_fixture_addresses(query, limit=limit)
+        return results
 
     async def get_dossier(self, query: str | None = None, bbl: str | None = None) -> AddressDossier:
         """Assemble an AddressDossier in fixture or live mode with partial degradation."""
@@ -207,10 +201,8 @@ class GeoDataClient:
                 raise AddressNotFoundError("No fixture dossier matched the requested address")
             raise ValueError("Either query or bbl must be provided")
 
-        if bbl:
-            fixture = find_fixture_by_bbl(bbl)
-            if fixture is not None and not query:
-                query = fixture.address.query
+        if bbl and not query and (fixture := find_fixture_by_bbl(bbl)):
+            query = fixture.address.query
         if not query:
             raise ValueError("query is required in live mode when BBL is not in fixtures")
 
@@ -225,11 +217,10 @@ class GeoDataClient:
         features = (geo_payload or {}).get("features") or []
         addr = parse_geosearch_feature(query, features[0]) if features else None
         if addr is None:
-            fallback = find_fixture_by_query(query)
-            if fallback is not None:
-                return fallback
             raise AddressNotFoundError("Could not resolve NYC address via GeoSearch v2")
 
+        if bbl and addr.bbl != bbl:
+            raise AddressNotFoundError("Resolved lot does not match the requested BBL")
         return await self._assemble_live_dossier(addr, geo_src)
 
     async def _assemble_live_dossier(

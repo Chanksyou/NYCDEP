@@ -16,7 +16,7 @@ import {
 import type { AddressDossier, LeadStatus } from "@contracts/schema";
 import { extractPrimaryWaterMetric, formatDistance } from "@/lib/format";
 import type { UiStrings } from "@/lib/i18n";
-import { WaterQualityGauge } from "./WaterQualityGauge";
+import { sourceLabel } from "@/lib/sourceStatus";
 import styles from "./OverviewTab.module.css";
 
 export type MapAssetLayer = "all" | "floodnet" | "basins" | "rain_gardens" | "outfall";
@@ -75,15 +75,17 @@ export function OverviewTab({
   const [showPermits311, setShowPermits311] = useState(false);
   const [quickInput, setQuickInput] = useState("");
 
-  const waterMetric = extractPrimaryWaterMetric(dossier);
+  const status = (id: string) => sourceLabel(dossier, id);
+  const available = (id: string) => status(id) !== "Unavailable";
+  const waterMetric = available("bkwf-xfky") && extractPrimaryWaterMetric(dossier);
   const leadInfo = getLeadPresentation(dossier.lead_service_line.status);
   const LeadIcon = leadInfo.Icon;
 
-  const floodCount = dossier.flood_sensors?.length ?? 0;
-  const basinCount = dossier.catch_basins.nearby_count_250m ?? 0;
-  const gardenCount = dossier.green_infrastructure?.length ?? 0;
-  const total311 = dossier.complaints_311.total_90d_within_400m ?? 0;
-  const permitsCount = dossier.recent_permits?.length ?? 0;
+  const floodCount = !available("kb2e-tjy3") ? "—" : dossier.flood_sensors?.length ?? 0;
+  const basinCount = !available("2w2g-fk3i") ? "—" : dossier.catch_basins.nearby_count_250m ?? 0;
+  const gardenCount = !available("df32-vzax") ? "—" : dossier.green_infrastructure?.length ?? 0;
+  const total311 = !available("erm2-nwe9") ? "—" : dossier.complaints_311.total_90d_within_400m ?? 0;
+  const permitsCount = !available("hphy-6g7m") ? "—" : dossier.recent_permits?.length ?? 0;
 
   function toggleLayer(target: MapAssetLayer) {
     onSelectLayer(activeLayer === target ? "all" : target);
@@ -96,33 +98,35 @@ export function OverviewTab({
     setQuickInput("");
   }
 
-  const testKitUrl =
-    dossier.lead_service_line.free_test_kit_url ||
-    "https://www.nyc.gov/site/dep/water/lead-in-household-plumbing.page";
+  const testKitUrl = "https://portal.311.nyc.gov/article/?kanumber=KA-01403";
 
   return (
     <div className={styles.stack}>
       {/* 2-Up Visual Metric Row */}
       <div className={styles.twoUp}>
-        {/* Tile 1: Tap Water Radial Gauge */}
+        {/* Tile 1: Borough distribution sample */}
         <article className={styles.metricCard} aria-label="Tap Water Quality">
           <div className={styles.metricHeader}>
             <span className={styles.metricTitle}>{strings.tapWater}</span>
-            <span className={styles.sourceChip}>bkwf-xfky</span>
+            <span className={styles.sourceChip}>{status("bkwf-xfky")}</span>
           </div>
 
           <button
             type="button"
             className={styles.gaugeButton}
+            disabled={!waterMetric}
             aria-expanded={showLabReadings}
             onClick={() => setShowLabReadings((v) => !v)}
           >
-            <WaterQualityGauge metric={waterMetric} />
+            {waterMetric ? <>
+              <strong style={{fontSize:"1.35rem", color:"var(--dep-deep)"}}>{waterMetric.displayValue} {waterMetric.units}</strong>
+              <span>{waterMetric.label}</span>
             <span className={styles.gaugeCaption}>
-              Tested {waterMetric.sampleDate} · {waterMetric.statusLabel}
+              Borough sample · {waterMetric.sampleDate}
             </span>
+            </> : <strong>Sample unavailable</strong>}
             <span className={styles.expandHint}>
-              {showLabReadings ? "Hide lab readings ▴" : "View lab readings ▾"}
+              {waterMetric && (showLabReadings ? "Hide lab readings ▴" : "View lab readings ▾")}
             </span>
           </button>
         </article>
@@ -131,16 +135,16 @@ export function OverviewTab({
         <article className={styles.metricCard} aria-label="Lead Service Line Status">
           <div className={styles.metricHeader}>
             <span className={styles.metricTitle}>{strings.leadPipe}</span>
-            <span className={styles.sourceChip}>jqfp-uff7</span>
+            <span className={styles.sourceChip}>{status("jqfp-uff7")}</span>
           </div>
 
           <div className={styles.leadBody}>
             <div className={`${styles.shieldCircle} ${leadInfo.toneClass}`}>
               <LeadIcon size={24} aria-hidden="true" />
             </div>
-            <div className={styles.leadStatus}>{leadInfo.label}</div>
+            <div className={styles.leadStatus}>{available("jqfp-uff7") ? leadInfo.label : "Unavailable"}</div>
             <div className={styles.leadSub}>
-              {dossier.lead_service_line.record_type ?? "NYC DEP Record"}
+              {dossier.lead_service_line.record_type ?? "Service line material"}
             </div>
             {dossier.lead_service_line.in_active_free_replacement_zone && (
               <div className={styles.zoneNote}>Free Replacement Zone</div>
@@ -164,7 +168,7 @@ export function OverviewTab({
         <section className={styles.labTableWrap} aria-label="DEP Distribution Water Quality Lab Readings">
           <div className={styles.labTableHeader}>
             <h2 className={styles.labTableTitle}>
-              Station <span className="mono-num">{waterMetric.station}</span> · Latest Readings
+              Borough samples · Your tap may differ
             </h2>
             <span className={styles.sourceChip}>OPEN DATA</span>
           </div>
@@ -179,7 +183,7 @@ export function OverviewTab({
             <tbody>
               {(dossier.water_quality.latest_readings ?? []).map((r, idx) => (
                 <tr key={`${r.analyte}-${idx}`}>
-                  <td>{r.analyte}</td>
+                  <td>{r.analyte}<br />{r.site_station} · {r.sample_datetime.slice(0,10)}</td>
                   <td className="mono-num">{r.value}</td>
                   <td>{r.units ?? "—"}</td>
                 </tr>
@@ -204,7 +208,7 @@ export function OverviewTab({
             onClick={() => toggleLayer("floodnet")}
           >
             <Waves size={18} className={styles.assetIconFlood} aria-hidden="true" />
-            <span className={styles.assetCount}>{floodCount}</span>
+            <span className={styles.assetCount}>{floodCount}</span><small>{status("kb2e-tjy3")}</small>
             <span className={styles.assetLabel}>{strings.floodNet}</span>
           </button>
 
@@ -215,7 +219,7 @@ export function OverviewTab({
             onClick={() => toggleLayer("basins")}
           >
             <Droplet size={18} className={styles.assetIconBasin} aria-hidden="true" />
-            <span className={styles.assetCount}>{basinCount}</span>
+            <span className={styles.assetCount}>{basinCount}</span><small>{status("2w2g-fk3i")}</small>
             <span className={styles.assetLabel}>{strings.catchBasins}</span>
           </button>
 
@@ -226,7 +230,7 @@ export function OverviewTab({
             onClick={() => toggleLayer("rain_gardens")}
           >
             <Sprout size={18} className={styles.assetIconGarden} aria-hidden="true" />
-            <span className={styles.assetCount}>{gardenCount}</span>
+            <span className={styles.assetCount}>{gardenCount}</span><small>{status("df32-vzax")}</small>
             <span className={styles.assetLabel}>{strings.rainGardens}</span>
           </button>
         </div>
@@ -292,7 +296,7 @@ export function OverviewTab({
         >
           <span>
             Water &amp; Sewer Permits / 311 Activity (
-            <span className="mono-num">{total311}</span> in 90d)
+            <span className="mono-num">{total311}</span> in 90d) · {status("erm2-nwe9")}
           </span>
           {showPermits311 ? (
             <ChevronUp size={16} aria-hidden="true" />
@@ -315,7 +319,7 @@ export function OverviewTab({
             </div>
             <div style={{ fontSize: "12px", color: "var(--ink-secondary)" }}>
               Recent DEP Water &amp; Sewer Permits:{" "}
-              <strong className="mono-num">{permitsCount}</strong>
+              <strong className="mono-num">{permitsCount}</strong> · {status("hphy-6g7m")}
               {dossier.nearest_outfall && (
                 <>
                   {" "}

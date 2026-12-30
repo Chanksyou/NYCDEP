@@ -5,6 +5,8 @@ import { CheckCircle2, Download, ShieldCheck, X } from "lucide-react";
 import type { LL35ModelCard, SourceFreshness } from "@contracts/schema";
 import styles from "./TrustDrawer.module.css";
 
+import { statusOf, retrievalTime } from "@/lib/sourceStatus";
+
 interface TrustDrawerProps {
   open: boolean;
   card: LL35ModelCard;
@@ -85,7 +87,7 @@ export function TrustDrawer({
             </h2>
             <span className={styles.subtitle}>
               OTI LL 35 / LL 188 Algorithmic Disclosure · Mode:{" "}
-              <strong className="mono-num">{dataMode.toUpperCase()}</strong>
+              <strong className="mono-num">{dataMode === "fixture" ? "DEMO" : "ADDRESS RECORDS"}</strong>
             </span>
           </div>
           <button
@@ -164,7 +166,7 @@ export function TrustDrawer({
             <div className={styles.cacheList}>
               {ADR_CACHE_TIERS.map((row) => {
                 const matched = sources.find((s) => s.source_id === row.matchId);
-                const status = matched?.status ?? dataMode;
+                const status = matched?.status ?? "unavailable";
                 const dotClass =
                   status === "live"
                     ? styles.dotLive
@@ -218,14 +220,14 @@ export function TrustDrawer({
           {sources.length > 0 && (
             <section className={styles.sectionCard} aria-label="Active dataset provenance">
               <h3 className={styles.sectionTitle}>
-                Active Parcel Datasets (<span className="mono-num">{sources.length}</span>)
+                Source retrieval times (<span className="mono-num">{sources.length}</span>)
               </h3>
               <div className={styles.sourceGrid}>
-                {sources.slice(0, 6).map((src) => (
+                {sources.map((src) => (
                   <div key={src.source_id} className={styles.sourceRow}>
                     <span>{src.source_name}</span>
                     <span className="mono-num">
-                      {src.status} · {src.record_count ?? 0} rec
+                      {statusOf(src)} {retrievalTime(src)}
                     </span>
                   </div>
                 ))}

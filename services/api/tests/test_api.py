@@ -88,7 +88,8 @@ def test_all_deterministic_rules_endpoints() -> None:
         },
     )
     assert leak.status_code == 200
-    assert leak.json()["rule_id"] == "DEP-LEAK-2026-ELIGIBLE"
+    assert leak.json()["rule_id"] == "DEP-LEAK-2026-VERIFY"
+    assert leak.json()["outcome"] == "needs_verification"
 
     asbestos = client.post(
         "/api/v1/rules/asbestos",

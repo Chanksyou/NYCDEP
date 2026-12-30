@@ -22,6 +22,7 @@ type RuleVerdict = EligibilityResult | ComplianceDecision | Triage311Result;
 
 interface EligibilityTabProps {
   dossier: AddressDossier;
+  initialProgram?: ScreenerKey;
 }
 
 const SCREENERS: Array<{ id: ScreenerKey; label: string }> = [
@@ -32,28 +33,28 @@ const SCREENERS: Array<{ id: ScreenerKey; label: string }> = [
   { id: "triage311", label: "Smart 311 Triage" },
 ];
 
-export function EligibilityTab({ dossier }: EligibilityTabProps) {
+export function EligibilityTab({ dossier, initialProgram = "hwap" }: EligibilityTabProps) {
   const defaultUnits =
     dossier.building.units_residential && dossier.building.units_residential > 0
       ? dossier.building.units_residential
-      : 2;
+      : 0;
 
-  const [active, setActive] = useState<ScreenerKey>("hwap");
+  const [active, setActive] = useState<ScreenerKey>(initialProgram);
   const [busy, setBusy] = useState(false);
   const [verdict, setVerdict] = useState<RuleVerdict | null>(null);
 
   // HWAP state
-  const [units, setUnits] = useState(defaultUnits <= 4 ? defaultUnits : 2);
-  const [ownerOccupied, setOwnerOccupied] = useState(true);
-  const [hasHeap, setHasHeap] = useState(true);
+  const [units, setUnits] = useState(defaultUnits);
+  const [ownerOccupied, setOwnerOccupied] = useState(false);
+  const [hasHeap, setHasHeap] = useState(false);
   const [hasSche, setHasSche] = useState(false);
   const [hasDhe, setHasDhe] = useState(false);
   const [hasVet, setHasVet] = useState(false);
 
   // Leak state
-  const [suddenLeak, setSuddenLeak] = useState(true);
-  const [repairedProof, setRepairedProof] = useState(true);
-  const [exceedsNormal, setExceedsNormal] = useState(true);
+  const [suddenLeak, setSuddenLeak] = useState(false);
+  const [repairedProof, setRepairedProof] = useState(false);
+  const [exceedsNormal, setExceedsNormal] = useState(false);
 
   // Asbestos state
   const [pre1987, setPre1987] = useState((dossier.building.year_built ?? 1970) < 1987);
@@ -130,6 +131,7 @@ export function EligibilityTab({ dossier }: EligibilityTabProps) {
             key={s.id}
             type="button"
             role="tab"
+            disabled={busy}
             aria-selected={active === s.id}
             className={`${styles.screenerPill} ${active === s.id ? styles.screenerPillActive : ""}`}
             onClick={() => {
@@ -142,7 +144,7 @@ export function EligibilityTab({ dossier }: EligibilityTabProps) {
         ))}
       </div>
 
-      <form className={styles.formCard} onSubmit={handleRun}>
+      <form className={styles.formCard} onSubmit={handleRun} onChange={() => setVerdict(null)}>
         <div className={styles.formHeader}>
           <h2 className={styles.formTitle}>
             {SCREENERS.find((s) => s.id === active)?.label}
@@ -160,9 +162,9 @@ export function EligibilityTab({ dossier }: EligibilityTabProps) {
                 id="hwap-units"
                 type="number"
                 min={1}
-                max={200}
+                required
                 className={`${styles.input} mono-num`}
-                value={units}
+                value={units || ""}
                 onChange={(e) => setUnits(Number(e.target.value))}
               />
             </div>
@@ -219,7 +221,7 @@ export function EligibilityTab({ dossier }: EligibilityTabProps) {
                 checked={suddenLeak}
                 onChange={(e) => setSuddenLeak(e.target.checked)}
               />
-              <span>Sudden / hidden leak</span>
+              <span>I noticed a sudden leak</span>
             </label>
             <label className={styles.checkboxCard}>
               <input
@@ -227,7 +229,7 @@ export function EligibilityTab({ dossier }: EligibilityTabProps) {
                 checked={repairedProof}
                 onChange={(e) => setRepairedProof(e.target.checked)}
               />
-              <span>Repaired with proof</span>
+              <span>I have proof of repair</span>
             </label>
             <label className={styles.checkboxCard}>
               <input
@@ -235,7 +237,7 @@ export function EligibilityTab({ dossier }: EligibilityTabProps) {
                 checked={exceedsNormal}
                 onChange={(e) => setExceedsNormal(e.target.checked)}
               />
-              <span>Spike above normal use</span>
+              <span>My water use increased</span>
             </label>
           </div>
         )}

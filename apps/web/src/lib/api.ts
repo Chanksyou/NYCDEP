@@ -12,7 +12,7 @@ import type {
   Triage311Result,
   USWRInput,
 } from "@contracts/schema";
-import { FALLBACK_LL35_MODEL_CARD, findFixtureForQuery } from "./fixtures";
+import { FALLBACK_LL35_MODEL_CARD } from "./fixtures";
 import {
   askDepOffline,
   evaluateAsbestosOffline,
@@ -62,17 +62,14 @@ export interface ApiResult<T> {
 export async function fetchAddressDossier(
   query: string,
 ): Promise<ApiResult<AddressDossier>> {
-  if (!USE_FIXTURES_ONLY) {
-    try {
-      const data = await fetchJsonWithTimeout<AddressDossier>(
-        `${API_BASE}/api/v1/dossier?query=${encodeURIComponent(query)}`,
-      );
-      return { data, mode: "live" };
-    } catch {
-      // Seamless fallback to verified golden fixtures
-    }
+  if (USE_FIXTURES_ONLY) throw new Error("Address lookup offline");
+  const data = await fetchJsonWithTimeout<AddressDossier>(
+    `${API_BASE}/api/v1/dossier?query=${encodeURIComponent(query)}`,
+  );
+  if (!data.sources?.length || data.sources.some(s => s.status === "fixture")) {
+    throw new Error("No verified address sources");
   }
-  return { data: findFixtureForQuery(query), mode: "fixture" };
+  return { data, mode: "live" };
 }
 
 export async function fetchLL35Card(): Promise<ApiResult<LL35ModelCard>> {

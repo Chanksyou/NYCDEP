@@ -73,7 +73,7 @@ class TestHWAP:
 
 
 class TestLeakForgiveness:
-    def test_eligible_with_repair_proof(self) -> None:
+    def test_repair_proof_alone_cannot_establish_eligibility(self) -> None:
         res = evaluate_leak_forgiveness(
             LeakForgivenessInput(
                 sudden_unexpected_leak=True,
@@ -81,8 +81,13 @@ class TestLeakForgiveness:
                 bill_exceeds_normal_usage=True,
             )
         )
-        assert res.outcome == EligibilityOutcome.LIKELY_ELIGIBLE
-        assert res.rule_id == "DEP-LEAK-2026-ELIGIBLE"
+        assert res.outcome == EligibilityOutcome.NEEDS_VERIFICATION
+        assert res.rule_id == "DEP-LEAK-2026-VERIFY"
+        assert "200%" in res.summary and "150%" in res.summary
+        assert res.estimated_benefit is None
+        assert "120 days" in " ".join(res.next_steps)
+        assert "two years" in " ".join(res.next_steps)
+        assert "leak-forgiveness-program.page" in str(res.citations[0].url)
 
     def test_pending_repair_needs_verification(self) -> None:
         res = evaluate_leak_forgiveness(
@@ -95,7 +100,7 @@ class TestLeakForgiveness:
         assert res.outcome == EligibilityOutcome.NEEDS_VERIFICATION
         assert res.rule_id == "DEP-LEAK-2026-PENDING-REPAIR"
 
-    def test_not_eligible_mentions_amr_estimated_bills(self) -> None:
+    def test_gradual_leak_not_excluded(self) -> None:
         res = evaluate_leak_forgiveness(
             LeakForgivenessInput(
                 sudden_unexpected_leak=False,
@@ -103,9 +108,10 @@ class TestLeakForgiveness:
                 bill_exceeds_normal_usage=True,
             )
         )
-        assert res.outcome == EligibilityOutcome.NOT_ELIGIBLE
-        assert "AMR" in res.summary
-        assert "Estimated" in res.summary
+        assert res.outcome == EligibilityOutcome.NEEDS_VERIFICATION
+        steps = " ".join(res.next_steps)
+        assert "AMR" in steps and "plumber’s receipt" in steps
+        assert "Estimated" in steps and "running toilet" in steps
 
 
 class TestAsbestosBoundaries:
