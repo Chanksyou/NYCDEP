@@ -23,14 +23,6 @@ from dep_contracts import (
     WaterQualitySummary,
 )
 
-ACTIVE_LSL_ZONES: dict[str, str] = {
-    "Bronx": (
-        "Active/expanding DEP free LSL replacement outreach (Bronx / CB12; postcard required)."
-    ),
-    "Queens": "Expanding to Flushing, Queens in 2026 (postcard required for non-dig parcels).",
-    "Brooklyn": "Expanding to Borough Park, Brooklyn in late 2026 (postcard required).",
-}
-
 
 def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     """Compute surface distance in meters between two WGS84 points."""
@@ -67,9 +59,8 @@ def parse_geosearch_feature(query: str, feature: dict[str, Any]) -> AddressResol
     coords = (feature.get("geometry") or {}).get("coordinates") or []
     if len(coords) < 2:
         return None
-    borough_raw = props.get("borough")
     try:
-        borough = Borough(str(borough_raw))
+        borough = Borough(str(props.get("borough")))
     except ValueError:
         return None
     pad = (props.get("addendum") or {}).get("pad") or {}
@@ -107,13 +98,12 @@ def parse_pluto(rows: list[dict[str, Any]], ej_flag: bool | None = None) -> Buil
 
 
 def parse_lsl(rows: list[dict[str, Any]], borough: Borough) -> LeadServiceLineStatus:
-    """Parse DEP Lead Service Line Coordinates (jqfp-uff7) rows."""
-    in_zone = borough == Borough.BRONX
-    zone_note = ACTIVE_LSL_ZONES.get(borough.value)
-    if not rows:
+    """Parse lot records. Borough alone cannot confirm block-specific program eligibility."""
+    zone_note = f"Confirm replacement coverage for this {borough.value} lot with DEP."
+    if len(rows) != 1:
         return LeadServiceLineStatus(
             status=LeadStatus.UNKNOWN,
-            in_active_free_replacement_zone=in_zone,
+            record_type="Multiple service line records for this lot" if rows else None,
             replacement_zone_note=zone_note,
         )
     r = rows[0]
@@ -123,7 +113,6 @@ def parse_lsl(rows: list[dict[str, Any]], borough: Borough) -> LeadServiceLineSt
         raw_material=r.get("material"),
         record_type=r.get("record_ty"),
         city_owned=(co in ("true", "yes", "y", "1")) if co else None,
-        in_active_free_replacement_zone=in_zone,
         replacement_zone_note=zone_note,
     )
 
@@ -133,12 +122,13 @@ def parse_water_quality(rows: list[dict[str, Any]], max_readings: int = 5) -> Wa
     seen: set[str] = set()
     readings: list[WaterQualityReading] = []
     for r in rows:
-        analyte = r.get("analyte")
-        if analyte and str(analyte) not in seen:
-            seen.add(str(analyte))
+        analyte = str(r.get("analyte") or "")
+        valid = r.get("sampledatetime") and r.get("final") not in (None, "")
+        if valid and analyte and analyte not in seen:
+            seen.add(analyte)
             readings.append(
                 WaterQualityReading(
-                    analyte=str(analyte),
+                    analyte=analyte,
                     value=str(r.get("final", "")),
                     units=r.get("units"),
                     sample_datetime=str(r.get("sampledatetime", "")),

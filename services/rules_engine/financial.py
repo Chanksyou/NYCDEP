@@ -148,101 +148,46 @@ def evaluate_hwap(inp: HWAPInput) -> EligibilityResult:
 
 
 def evaluate_leak_forgiveness(inp: LeakForgivenessInput) -> EligibilityResult:
-    """Evaluate DEP Leak Forgiveness Program eligibility deterministically."""
-    if (
-        inp.sudden_unexpected_leak
-        and inp.bill_exceeds_normal_usage
-        and inp.leak_repaired_with_proof
-    ):
-        rule_id = "DEP-LEAK-2026-ELIGIBLE"
-        return EligibilityResult(
-            rule_id=rule_id,
-            program_name="DEP Leak Forgiveness Program",
-            outcome=EligibilityOutcome.LIKELY_ELIGIBLE,
-            estimated_benefit=(
-                "Partial forgiveness of excess water/sewer charges above normal consumption "
-                "(subject to DEP BCS verification)"
-            ),
-            summary=(
-                "Likely eligible for DEP Leak Forgiveness: you reported a sudden, unexpected "
-                "plumbing leak that spiked usage above normal levels and have documented repairs."
-            ),
-            next_steps=[
-                "Submit the DEP Leak Forgiveness Application with itemized licensed plumber "
-                "receipts/invoices and repair proof via MyDEP or DEP BCS.",
-                "Ensure your water meter is accessible so DEP can verify post-repair usage.",
-            ],
-            citations=[
-                rule_citation(
-                    rule_id,
-                    LEAK_TITLE,
-                    URL_FINANCIAL,
-                    section="leak-forgiveness",
-                    excerpt=(
-                        "Covers sudden, hidden plumbing leaks causing consumption spikes once "
-                        "repaired with documentation."
-                    ),
-                )
-            ],
+    """The three intake flags cannot establish billing amounts, deadlines or prior credits."""
+    rule_id = "DEP-LEAK-2026-VERIFY"
+    summary = (
+        "DEP must verify metered billing and the leak cost against a representative normal "
+        "bill. The minimum is 200%, or 150% in certain cases with unavailable meter data."
+    )
+    steps: list[str] = []
+    if not inp.sudden_unexpected_leak or not inp.bill_exceeds_normal_usage:
+        steps.append(
+            "Check for an Estimated reading and compare usage in My DEP Account. "
+            "All leak types can qualify, including a running toilet."
         )
-
-    if (
-        inp.sudden_unexpected_leak
-        and inp.bill_exceeds_normal_usage
-        and not inp.leak_repaired_with_proof
-    ):
+    if not inp.leak_repaired_with_proof:
         rule_id = "DEP-LEAK-2026-PENDING-REPAIR"
-        return EligibilityResult(
-            rule_id=rule_id,
-            program_name="DEP Leak Forgiveness Program",
-            outcome=EligibilityOutcome.NEEDS_VERIFICATION,
-            estimated_benefit="Potentially eligible once repair proof is submitted",
-            summary=(
-                "Needs verification: DEP requires that the leak be repaired with documented "
-                "proof (such as a licensed plumber invoice or receipts) before granting "
-                "Leak Forgiveness."
-            ),
-            next_steps=[
-                "Repair the leak promptly and retain dated invoices, receipts, or photos.",
-                "Apply through MyDEP once post-repair meter usage returns to normal.",
-            ],
-            citations=[
-                rule_citation(
-                    rule_id,
-                    LEAK_TITLE,
-                    URL_FINANCIAL,
-                    section="leak-forgiveness-proof",
-                    excerpt="Leak must be repaired with written proof before forgiveness approval.",
-                )
-            ],
-        )
-
-    rule_id = "DEP-LEAK-2026-NOT-ELIGIBLE"
+        summary = "Check the repair and proof requirements. " + summary
+    steps.extend(
+        [
+            "Repair the leak and apply within 120 days of the original high bill. "
+            "File a high bill dispute in My DEP Account or mail a written request to DEP.",
+            "A working automated meter reader (AMR) removes the need for repair proof. "
+            "Otherwise provide a plumber’s receipt.",
+            "Check that DEP has not granted you leak forgiveness in the past two years.",
+            "For a leak that could not reasonably be discovered in time, ask DEP about a "
+            "180-day repair extension with proof from a licensed plumber. File on time.",
+        ]
+    )
     return EligibilityResult(
         rule_id=rule_id,
         program_name="DEP Leak Forgiveness Program",
-        outcome=EligibilityOutcome.NOT_ELIGIBLE,
+        outcome=EligibilityOutcome.NEEDS_VERIFICATION,
         estimated_benefit=None,
-        summary=(
-            "Not eligible for Leak Forgiveness based on the inputs provided. If your water bill "
-            "jumped without a confirmed leak, check whether your bill is marked 'Estimated' — "
-            "DEP is replacing 600,000+ aging AMR meter transmitters in 2026."
-        ),
-        next_steps=[
-            "Check your bill on MyDEP to see if the reading is 'Estimated' vs. 'Actual'.",
-            "Schedule a free DEP meter inspection or AMR transmitter replacement if estimated.",
-            "Call DEP Customer Service at (718) 595-7000 for billing disputes or payment plans.",
-        ],
+        summary=summary,
+        next_steps=steps,
         citations=[
             rule_citation(
                 rule_id,
                 LEAK_TITLE,
-                URL_FINANCIAL,
-                section="amr-estimated-bills",
-                excerpt=(
-                    "Leak Forgiveness requires a sudden unexpected leak above normal usage; "
-                    "estimated bill jumps may reflect aging AMR transmitters eligible for swap."
-                ),
+                "https://www.nyc.gov/site/dep/pay-my-bills/leak-forgiveness-program.page",
+                section="Leak Forgiveness Program",
+                excerpt="DEP verifies metered charges, leak cost, deadlines and prior credits.",
             )
         ],
     )

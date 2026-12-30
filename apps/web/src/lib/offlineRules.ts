@@ -31,10 +31,10 @@ const CITATION_LEAK: Citation = {
   citation_type: "DOC",
   title: "NYC DEP Leak Forgiveness Program",
   url: "https://www.nyc.gov/site/dep/pay-my-bills/leak-forgiveness-program.page",
-  section: "Sudden Hidden Plumbing Leak Adjustment",
+  section: "Leak Forgiveness Program",
   verified_date: VERIFIED_DATE,
   excerpt:
-    "Customers who repair a sudden, unexpected plumbing leak causing abnormal consumption may qualify for partial water/sewer charge forgiveness with plumber documentation.",
+    "DEP verifies metered charges, leak cost, deadlines and prior credits.",
 };
 
 const CITATION_ASBESTOS: Citation = {
@@ -152,40 +152,25 @@ export function evaluateHWAPOffline(input: HWAPInput): EligibilityResult {
 export function evaluateLeakForgivenessOffline(
   input: LeakForgivenessInput,
 ): EligibilityResult {
-  const qualified =
-    input.sudden_unexpected_leak &&
-    input.leak_repaired_with_proof &&
-    input.bill_exceeds_normal_usage;
-
+  const steps = [];
+  if (!input.sudden_unexpected_leak || !input.bill_exceeds_normal_usage) {
+    steps.push("Check for an Estimated reading and compare usage in My DEP Account. All leak types can qualify, including a running toilet.");
+  }
+  steps.push(
+    "Repair the leak and apply within 120 days of the original high bill. File a high bill dispute in My DEP Account or mail a written request to DEP.",
+    "A working automated meter reader (AMR) removes the need for repair proof. Otherwise provide a plumber’s receipt.",
+    "Check that DEP has not granted you leak forgiveness in the past two years.",
+    "For a leak that could not reasonably be discovered in time, ask DEP about a 180-day repair extension with proof from a licensed plumber. File on time.",
+  );
   return {
-    rule_id: "RULE:LEAK-FORGIVENESS-2026",
+    rule_id: input.leak_repaired_with_proof ? "DEP-LEAK-2026-VERIFY" : "DEP-LEAK-2026-PENDING-REPAIR",
     program_name: "DEP Leak Forgiveness Program",
-    outcome: qualified ? "likely_eligible" : "needs_verification",
-    estimated_benefit: qualified
-      ? "Partial bill forgiveness above normal usage"
-      : "Repair proof & sudden-leak criteria required",
-    summary: qualified
-      ? "Meets core Leak Forgiveness prerequisites: sudden/unexpected leak causing abnormal consumption that has been repaired with documentation."
-      : "Leak Forgiveness requires a sudden unexpected plumbing leak, abnormal usage spike, and licensed plumber/repair proof.",
-    next_steps: qualified
-      ? [
-          "Gather licensed plumber invoice or signed repair documentation.",
-          "Submit the Leak Forgiveness Application through MyDEP or DEP Customer Service.",
-        ]
-      : [
-          "Repair active leaks first and keep dated receipts/photos.",
-          "If your bill says 'Estimated', check for an aging AMR transmitter on MyDEP before applying.",
-        ],
-    citations: [
-      {
-        citation_id: "RULE:LEAK-FORGIVENESS-2026",
-        citation_type: "RULE",
-        title: "Deterministic DEP Leak Forgiveness Criteria",
-        url: CITATION_LEAK.url,
-        verified_date: VERIFIED_DATE,
-      },
-      CITATION_LEAK,
-    ],
+    outcome: "needs_verification",
+    estimated_benefit: null,
+    summary: (input.leak_repaired_with_proof ? "" : "Check the repair and proof requirements. ") +
+      "DEP must verify metered billing and the leak cost against a representative normal bill. The minimum is 200%, or 150% in certain cases with unavailable meter data.",
+    next_steps: steps,
+    citations: [CITATION_LEAK],
     deterministic: true,
   };
 }

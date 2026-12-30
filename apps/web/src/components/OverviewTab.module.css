@@ -424,3 +424,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.gaugeButton {flex:1; justify-content:center; gap:9px; color:var(--dep-deep)}
+.gaugeCaption {color:var(--ink-secondary)}
+.metricHeader {flex-wrap:wrap}

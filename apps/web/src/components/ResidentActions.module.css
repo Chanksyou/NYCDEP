@@ -1,0 +1,11 @@
+.wrap h2 {font-size: 1.06rem; margin: 2px 0 10px; color: var(--dep-deep)}
+.wrap div {display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:8px}
+.wrap button {display:flex; align-items:center; gap:8px; padding:12px 10px; min-height:54px;
+  border:1px solid var(--border-water); border-radius:12px; background:white; color:var(--dep-deep);
+  font-size:.86rem; font-weight:650; text-align:start; box-shadow:var(--shadow-card); cursor:pointer; overflow-wrap:anywhere}
+.wrap svg {flex-shrink:0; color:var(--dep-blue)}
+.wrap svg:last-child {margin-inline-start:auto}
+.wrap button:first-child {background:var(--dep-blue); color:white; border-color:var(--dep-blue)}
+.wrap button:first-child svg {color:white}
+.wrap button:hover {border-color:var(--water-aqua); box-shadow:0 2px 8px #0066a126}
+.wrap:dir(rtl) svg:last-child {transform:rotate(180deg)}
