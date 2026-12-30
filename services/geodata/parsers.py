@@ -9,6 +9,7 @@ from dep_contracts import (
     AddressResolution,
     Borough,
     BuildingContext,
+    CatchBasinPoint,
     CatchBasinSummary,
     Complaint311Summary,
     Coordinates,
@@ -155,21 +156,31 @@ def parse_water_quality(rows: list[dict[str, Any]], max_readings: int = 5) -> Wa
 
 
 def parse_catch_basins(rows: list[dict[str, Any]], lat: float, lon: float) -> CatchBasinSummary:
-    """Parse NYCDEP Citywide Catch Basins (2w2g-fk3i) within 250m."""
-    dists = sorted(
-        (haversine_m(lat, lon, float(r["latitude"]), float(r["longitude"])), r.get("unitid"))
-        for r in rows
-        if r.get("latitude") and r.get("longitude")
+    """Parse NYCDEP Citywide Catch Basins (2w2g-fk3i) within 250m with coordinates."""
+    points = sorted(
+        [
+            CatchBasinPoint(
+                unit_id=str(r.get("unitid") or "BASIN"),
+                distance_meters=haversine_m(lat, lon, float(r["latitude"]), float(r["longitude"])),
+                coordinates=Coordinates(
+                    lat=round(float(r["latitude"]), 6), lon=round(float(r["longitude"]), 6)
+                ),
+            )
+            for r in rows
+            if r.get("latitude") and r.get("longitude")
+        ],
+        key=lambda p: p.distance_meters,
     )
     return CatchBasinSummary(
         nearby_count_250m=len(rows),
-        nearest_unit_id=str(dists[0][1]) if dists and dists[0][1] else None,
-        nearest_distance_meters=dists[0][0] if dists else None,
+        nearest_unit_id=points[0].unit_id if points else None,
+        nearest_distance_meters=points[0].distance_meters if points else None,
+        nearby_points=points[:30],
     )
 
 
 def parse_green_infra(
-    rows: list[dict[str, Any]], lat: float, lon: float, limit: int = 5
+    rows: list[dict[str, Any]], lat: float, lon: float, limit: int = 15
 ) -> list[GreenInfraAsset]:
     """Parse DEP Green Infrastructure Point Layer (df32-vzax)."""
     assets: list[GreenInfraAsset] = []
@@ -196,7 +207,7 @@ def parse_green_infra(
 
 
 def parse_outfall(rows: list[dict[str, Any]], lat: float, lon: float) -> OutfallSummary | None:
-    """Parse nearest DEP Citywide Outfall (8rjn-kpsh)."""
+    """Parse nearest DEP Citywide Outfall (8rjn-kpsh) with real coordinates."""
     outfalls = [
         OutfallSummary(
             unit_id=str(r.get("unitid") or "OUTFALL"),
@@ -204,6 +215,9 @@ def parse_outfall(rows: list[dict[str, Any]], lat: float, lon: float) -> Outfall
             receiving_water=r.get("receiving_"),
             treatment_plant=r.get("treatment_"),
             distance_meters=haversine_m(lat, lon, float(r["latitude"]), float(r["longitude"])),
+            coordinates=Coordinates(
+                lat=round(float(r["latitude"]), 6), lon=round(float(r["longitude"]), 6)
+            ),
         )
         for r in rows
         if r.get("latitude") and r.get("longitude")
@@ -256,7 +270,8 @@ def parse_flood_sensors(
         rlon = r.get("longitude") or r.get("lon")
         if rlat is None or rlon is None:
             continue
-        dist = haversine_m(lat, lon, float(rlat), float(rlon))
+        slat, slon = float(rlat), float(rlon)
+        dist = haversine_m(lat, lon, slat, slon)
         if dist > max_distance_m:
             continue
         sid = str(r.get("sensor_id") or r.get("deployment_id") or "FN-SENSOR")
@@ -288,6 +303,7 @@ def parse_flood_sensors(
                 max_depth_inches=round(max(depths), 2) if depths else None,
                 last_event_date=dates[0] if dates else None,
                 elevation_offset_note=offset_note,
+                coordinates=Coordinates(lat=round(slat, 6), lon=round(slon, 6)),
             )
         )
     return sorted(sensors, key=lambda s: s.distance_meters)[:3]

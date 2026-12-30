@@ -237,7 +237,25 @@ export function OverviewTab({
             <span className="mono-num">
               {formatDistance(dossier.flood_sensors[0].distance_meters)}
             </span>
-            ). Measures depth directly beneath sensor; low points may pool deeper.
+            {dossier.flood_sensors[0].max_depth_inches != null && (
+              <>
+                {" "}
+                · peak{" "}
+                <span className="mono-num">
+                  {dossier.flood_sensors[0].max_depth_inches} in
+                </span>
+              </>
+            )}
+            {dossier.flood_sensors[0].last_event_date && (
+              <>
+                {" "}
+                on{" "}
+                <span className="mono-num">
+                  {dossier.flood_sensors[0].last_event_date}
+                </span>
+              </>
+            )}
+            ). {dossier.flood_sensors[0].elevation_offset_note ?? "Measures depth directly beneath sensor; low points may pool deeper."}
           </div>
         )}
         {activeLayer === "basins" && (

@@ -147,6 +147,29 @@
       "title": "BuildingContext",
       "type": "object"
     },
+    "CatchBasinPoint": {
+      "properties": {
+        "coordinates": {
+          "$ref": "#/$defs/Coordinates"
+        },
+        "distance_meters": {
+          "minimum": 0,
+          "title": "Distance Meters",
+          "type": "number"
+        },
+        "unit_id": {
+          "title": "Unit Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit_id",
+        "distance_meters",
+        "coordinates"
+      ],
+      "title": "CatchBasinPoint",
+      "type": "object"
+    },
     "CatchBasinSummary": {
       "properties": {
         "nearby_count_250m": {
@@ -154,6 +177,13 @@
           "minimum": 0,
           "title": "Nearby Count 250M",
           "type": "integer"
+        },
+        "nearby_points": {
+          "items": {
+            "$ref": "#/$defs/CatchBasinPoint"
+          },
+          "title": "Nearby Points",
+          "type": "array"
         },
         "nearest_distance_meters": {
           "anyOf": [
@@ -496,6 +526,17 @@
     },
     "FloodNetSensorSummary": {
       "properties": {
+        "coordinates": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Coordinates"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "deployment_id": {
           "title": "Deployment Id",
           "type": "string"
@@ -719,6 +760,17 @@
     },
     "OutfallSummary": {
       "properties": {
+        "coordinates": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Coordinates"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "distance_meters": {
           "minimum": 0,
           "title": "Distance Meters",

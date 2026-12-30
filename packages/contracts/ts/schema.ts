@@ -52,10 +52,17 @@ export interface BuildingContext {
   ejnyc_priority_area?: boolean | null;
 }
 
+export interface CatchBasinPoint {
+  unit_id: string;
+  distance_meters: number;
+  coordinates: Coordinates;
+}
+
 export interface CatchBasinSummary {
   nearby_count_250m?: number;
   nearest_unit_id?: string | null;
   nearest_distance_meters?: number | null;
+  nearby_points?: CatchBasinPoint[];
 }
 
 export interface Citation {
@@ -141,6 +148,7 @@ export interface FloodNetSensorSummary {
   max_depth_inches?: number | null;
   last_event_date?: string | null;
   elevation_offset_note?: string | null;
+  coordinates?: Coordinates | null;
 }
 
 export interface GreenInfraAsset {
@@ -206,6 +214,7 @@ export interface OutfallSummary {
   receiving_water?: string | null;
   treatment_plant?: string | null;
   distance_meters: number;
+  coordinates?: Coordinates | null;
 }
 
 export interface PermitRecord {

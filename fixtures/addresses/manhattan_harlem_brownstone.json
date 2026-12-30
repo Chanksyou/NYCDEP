@@ -82,7 +82,11 @@
       "recent_event_count": 10,
       "max_depth_inches": 2.99,
       "last_event_date": "2026-09-10",
-      "elevation_offset_note": "Sensor sits 10.0 in above nearby street low point; pooling may run deeper."
+      "elevation_offset_note": "Sensor sits 10.0 in above nearby street low point; pooling may run deeper.",
+      "coordinates": {
+        "lat": 40.80983,
+        "lon": -73.948101
+      }
     },
     {
       "deployment_id": "M-morningside-av-125th-st-0mhn80",
@@ -91,7 +95,11 @@
       "recent_event_count": 0,
       "max_depth_inches": null,
       "last_event_date": null,
-      "elevation_offset_note": "Sensor sits 10.4 in above nearby street low point; pooling may run deeper."
+      "elevation_offset_note": "Sensor sits 10.4 in above nearby street low point; pooling may run deeper.",
+      "coordinates": {
+        "lat": 40.811159,
+        "lon": -73.954033
+      }
     },
     {
       "deployment_id": "M-hancock-pl-morningside-ave-1yjfg0",
@@ -100,13 +108,259 @@
       "recent_event_count": 9,
       "max_depth_inches": 4.76,
       "last_event_date": "2026-11-06",
-      "elevation_offset_note": "Sensor sits 9.6 in above nearby street low point; pooling may run deeper."
+      "elevation_offset_note": "Sensor sits 9.6 in above nearby street low point; pooling may run deeper.",
+      "coordinates": {
+        "lat": 40.810956,
+        "lon": -73.954405
+      }
     }
   ],
   "catch_basins": {
     "nearby_count_250m": 50,
-    "nearest_unit_id": "CB100897",
-    "nearest_distance_meters": 38.7
+    "nearest_unit_id": "CB101165",
+    "nearest_distance_meters": 73.7,
+    "nearby_points": [
+      {
+        "unit_id": "CB101165",
+        "distance_meters": 73.7,
+        "coordinates": {
+          "lat": 40.809695,
+          "lon": -73.948057
+        }
+      },
+      {
+        "unit_id": "CB100895",
+        "distance_meters": 75.4,
+        "coordinates": {
+          "lat": 40.809125,
+          "lon": -73.948476
+        }
+      },
+      {
+        "unit_id": "CB125055",
+        "distance_meters": 75.6,
+        "coordinates": {
+          "lat": 40.809637,
+          "lon": -73.948039
+        }
+      },
+      {
+        "unit_id": "CB100896",
+        "distance_meters": 76.9,
+        "coordinates": {
+          "lat": 40.809141,
+          "lon": -73.948409
+        }
+      },
+      {
+        "unit_id": "CB101164",
+        "distance_meters": 78.1,
+        "coordinates": {
+          "lat": 40.80976,
+          "lon": -73.948007
+        }
+      },
+      {
+        "unit_id": "CB101166",
+        "distance_meters": 80.0,
+        "coordinates": {
+          "lat": 40.809775,
+          "lon": -73.947987
+        }
+      },
+      {
+        "unit_id": "CB122632",
+        "distance_meters": 83.5,
+        "coordinates": {
+          "lat": 40.809773,
+          "lon": -73.947944
+        }
+      },
+      {
+        "unit_id": "CB100572",
+        "distance_meters": 85.8,
+        "coordinates": {
+          "lat": 40.808986,
+          "lon": -73.948573
+        }
+      },
+      {
+        "unit_id": "CB100573",
+        "distance_meters": 91.6,
+        "coordinates": {
+          "lat": 40.808936,
+          "lon": -73.948555
+        }
+      },
+      {
+        "unit_id": "CB101160",
+        "distance_meters": 103.3,
+        "coordinates": {
+          "lat": 40.809498,
+          "lon": -73.947738
+        }
+      },
+      {
+        "unit_id": "CB100894",
+        "distance_meters": 104.3,
+        "coordinates": {
+          "lat": 40.80901,
+          "lon": -73.948105
+        }
+      },
+      {
+        "unit_id": "CB101162",
+        "distance_meters": 104.3,
+        "coordinates": {
+          "lat": 40.809531,
+          "lon": -73.947716
+        }
+      },
+      {
+        "unit_id": "CB101159",
+        "distance_meters": 108.3,
+        "coordinates": {
+          "lat": 40.809513,
+          "lon": -73.947672
+        }
+      },
+      {
+        "unit_id": "CB101161",
+        "distance_meters": 108.9,
+        "coordinates": {
+          "lat": 40.809619,
+          "lon": -73.947645
+        }
+      },
+      {
+        "unit_id": "CB100893",
+        "distance_meters": 109.4,
+        "coordinates": {
+          "lat": 40.808961,
+          "lon": -73.948086
+        }
+      },
+      {
+        "unit_id": "CB101157",
+        "distance_meters": 110.0,
+        "coordinates": {
+          "lat": 40.809654,
+          "lon": -73.947628
+        }
+      },
+      {
+        "unit_id": "CB101158",
+        "distance_meters": 112.7,
+        "coordinates": {
+          "lat": 40.809592,
+          "lon": -73.947602
+        }
+      },
+      {
+        "unit_id": "CB100574",
+        "distance_meters": 116.2,
+        "coordinates": {
+          "lat": 40.808806,
+          "lon": -73.948237
+        }
+      },
+      {
+        "unit_id": "CB100875",
+        "distance_meters": 117.8,
+        "coordinates": {
+          "lat": 40.808818,
+          "lon": -73.948173
+        }
+      },
+      {
+        "unit_id": "CB124273",
+        "distance_meters": 124.6,
+        "coordinates": {
+          "lat": 40.810382,
+          "lon": -73.94775
+        }
+      },
+      {
+        "unit_id": "CB100567",
+        "distance_meters": 131.5,
+        "coordinates": {
+          "lat": 40.810289,
+          "lon": -73.947572
+        }
+      },
+      {
+        "unit_id": "CB124274",
+        "distance_meters": 135.5,
+        "coordinates": {
+          "lat": 40.810534,
+          "lon": -73.94775
+        }
+      },
+      {
+        "unit_id": "CB100872",
+        "distance_meters": 141.8,
+        "coordinates": {
+          "lat": 40.810434,
+          "lon": -73.947548
+        }
+      },
+      {
+        "unit_id": "CB100566",
+        "distance_meters": 153.4,
+        "coordinates": {
+          "lat": 40.810152,
+          "lon": -73.947207
+        }
+      },
+      {
+        "unit_id": "CB100874",
+        "distance_meters": 162.0,
+        "coordinates": {
+          "lat": 40.810198,
+          "lon": -73.94712
+        }
+      },
+      {
+        "unit_id": "CB100915",
+        "distance_meters": 162.1,
+        "coordinates": {
+          "lat": 40.808269,
+          "lon": -73.948625
+        }
+      },
+      {
+        "unit_id": "CB100873",
+        "distance_meters": 164.8,
+        "coordinates": {
+          "lat": 40.810313,
+          "lon": -73.947145
+        }
+      },
+      {
+        "unit_id": "CB100892",
+        "distance_meters": 165.0,
+        "coordinates": {
+          "lat": 40.808707,
+          "lon": -73.947487
+        }
+      },
+      {
+        "unit_id": "CB100876",
+        "distance_meters": 170.2,
+        "coordinates": {
+          "lat": 40.808569,
+          "lon": -73.947582
+        }
+      },
+      {
+        "unit_id": "CB100914",
+        "distance_meters": 170.8,
+        "coordinates": {
+          "lat": 40.808184,
+          "lon": -73.948678
+        }
+      }
+    ]
   },
   "green_infrastructure": [
     {
@@ -168,14 +422,54 @@
         "lat": 40.812145,
         "lon": -73.946563
       }
+    },
+    {
+      "asset_id": "188291",
+      "asset_type": "Rain Garden",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "St. Nicholas Playground North",
+      "distance_meters": 341.8,
+      "coordinates": {
+        "lat": 40.812107,
+        "lon": -73.946394
+      }
+    },
+    {
+      "asset_id": "186739",
+      "asset_type": "ROWSGS",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "DPR greenstreets",
+      "distance_meters": 433.0,
+      "coordinates": {
+        "lat": 40.808874,
+        "lon": -73.953958
+      }
+    },
+    {
+      "asset_id": "149633",
+      "asset_type": "Green Roof",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "Aurum Condominum",
+      "distance_meters": 490.1,
+      "coordinates": {
+        "lat": 40.812891,
+        "lon": -73.944905
+      }
     }
   ],
   "nearest_outfall": {
-    "unit_id": "WIM-038",
-    "outfall_type": "CSO",
-    "receiving_water": "HARLEM RIVER",
-    "treatment_plant": "WI",
-    "distance_meters": 1250.8
+    "unit_id": "NR-1204",
+    "outfall_type": "PLANT",
+    "receiving_water": "HUDSON RIVER",
+    "treatment_plant": "NR",
+    "distance_meters": 2009.7,
+    "coordinates": {
+      "lat": 40.826538,
+      "lon": -73.957641
+    }
   },
   "recent_permits": [],
   "complaints_311": {
@@ -183,9 +477,9 @@
     "top_complaint_types": {
       "Noise": 45,
       "Water Maintenance": 13,
-      "Sewer Maintenance": 5,
       "Lead": 5,
-      "Water Conservation": 3
+      "Sewer Maintenance": 5,
+      "Water Quality": 3
     }
   },
   "sources": [
@@ -193,7 +487,7 @@
       "source_id": "geosearch-v2",
       "source_name": "NYC Planning GeoSearch v2",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 1,
       "note": null
     },
@@ -201,7 +495,7 @@
       "source_id": "64uk-42ks",
       "source_name": "NYC PLUTO",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 1,
       "note": null
     },
@@ -209,7 +503,7 @@
       "source_id": "jqfp-uff7",
       "source_name": "DEP Lead Service Line Coordinates",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 1,
       "note": null
     },
@@ -217,7 +511,7 @@
       "source_id": "bkwf-xfky",
       "source_name": "DEP Distribution Water Quality",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 25,
       "note": null
     },
@@ -225,7 +519,7 @@
       "source_id": "2w2g-fk3i",
       "source_name": "NYCDEP Citywide Catch Basins",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 50,
       "note": null
     },
@@ -233,7 +527,7 @@
       "source_id": "df32-vzax",
       "source_name": "DEP Green Infrastructure (Point Layer)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 8,
       "note": null
     },
@@ -241,7 +535,7 @@
       "source_id": "8rjn-kpsh",
       "source_name": "DEP Citywide Outfalls",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 10,
       "note": null
     },
@@ -249,7 +543,7 @@
       "source_id": "hphy-6g7m",
       "source_name": "DEP Water & Sewer Permits",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 0,
       "note": null
     },
@@ -257,7 +551,7 @@
       "source_id": "erm2-nwe9",
       "source_name": "NYC 311 Service Requests (DEP)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 76,
       "note": null
     },
@@ -265,7 +559,7 @@
       "source_id": "kb2e-tjy3",
       "source_name": "FloodNet Sensor Deployment Metadata",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 496,
       "note": null
     },
@@ -273,7 +567,7 @@
       "source_id": "aq7i-eu5q",
       "source_name": "FloodNet Street Flooding Events",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:36Z",
+      "fetched_at_utc": "2026-12-30T17:04:55Z",
       "record_count": 19,
       "note": null
     }

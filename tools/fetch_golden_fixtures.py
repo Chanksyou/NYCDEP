@@ -24,6 +24,7 @@ from dep_contracts import (  # noqa: E402
     AddressDossier,
     Borough,
     BuildingContext,
+    CatchBasinPoint,
     CatchBasinSummary,
     Complaint311Summary,
     Coordinates,
@@ -142,15 +143,25 @@ def build_fixture(query: str, ej_flag: bool) -> AddressDossier:
             "2w2g-fk3i", {"$where": f"within_circle(the_geom, {lat}, {lon}, 250)", "$limit": 50}
         ),
     )
-    cb_dists = sorted(
-        (haversine_m(lat, lon, float(r["latitude"]), float(r["longitude"])), r.get("unitid"))
-        for r in cb_rows
-        if r.get("latitude") and r.get("longitude")
+    cb_points = sorted(
+        [
+            CatchBasinPoint(
+                unit_id=str(r.get("unitid") or "BASIN"),
+                distance_meters=haversine_m(lat, lon, float(r["latitude"]), float(r["longitude"])),
+                coordinates=Coordinates(
+                    lat=round(float(r["latitude"]), 6), lon=round(float(r["longitude"]), 6)
+                ),
+            )
+            for r in cb_rows
+            if r.get("latitude") and r.get("longitude")
+        ],
+        key=lambda p: p.distance_meters,
     )
     basins = CatchBasinSummary(
         nearby_count_250m=len(cb_rows),
-        nearest_unit_id=cb_dists[0][1] if cb_dists else None,
-        nearest_distance_meters=cb_dists[0][0] if cb_dists else None,
+        nearest_unit_id=cb_points[0].unit_id if cb_points else None,
+        nearest_distance_meters=cb_points[0].distance_meters if cb_points else None,
+        nearby_points=cb_points[:30],
     )
 
     gi_rows = safe_fetch(
@@ -159,7 +170,7 @@ def build_fixture(query: str, ej_flag: bool) -> AddressDossier:
         "df32-vzax",
         "DEP Green Infrastructure (Point Layer)",
         lambda: socrata_get(
-            "df32-vzax", {"$where": f"within_circle(the_geom, {lat}, {lon}, 500)", "$limit": 10}
+            "df32-vzax", {"$where": f"within_circle(the_geom, {lat}, {lon}, 500)", "$limit": 25}
         ),
     )
     gi_assets = sorted(
@@ -205,6 +216,9 @@ def build_fixture(query: str, ej_flag: bool) -> AddressDossier:
                 receiving_water=r.get("receiving_"),
                 treatment_plant=r.get("treatment_"),
                 distance_meters=haversine_m(lat, lon, float(r["latitude"]), float(r["longitude"])),
+                coordinates=Coordinates(
+                    lat=round(float(r["latitude"]), 6), lon=round(float(r["longitude"]), 6)
+                ),
             )
             for r in of_rows
             if r.get("latitude") and r.get("longitude")
@@ -263,7 +277,7 @@ def build_fixture(query: str, ej_flag: bool) -> AddressDossier:
         water_quality=wq,
         flood_sensors=sensors,
         catch_basins=basins,
-        green_infrastructure=gi_assets[:5],
+        green_infrastructure=gi_assets[:15],
         nearest_outfall=outfalls[0] if outfalls else None,
         recent_permits=permits,
         complaints_311=Complaint311Summary(

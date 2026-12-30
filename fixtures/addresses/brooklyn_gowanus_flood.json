@@ -82,7 +82,11 @@
       "recent_event_count": 0,
       "max_depth_inches": null,
       "last_event_date": null,
-      "elevation_offset_note": "Sensor sits 7.7 in above nearby street low point; pooling may run deeper."
+      "elevation_offset_note": "Sensor sits 7.7 in above nearby street low point; pooling may run deeper.",
+      "coordinates": {
+        "lat": 40.678369,
+        "lon": -73.985293
+      }
     },
     {
       "deployment_id": "BK-carroll-st-4th-av-0ery00",
@@ -91,7 +95,11 @@
       "recent_event_count": 13,
       "max_depth_inches": 35.94,
       "last_event_date": "2026-08-23",
-      "elevation_offset_note": "Sensor sits 5.7 in above nearby street low point; pooling may run deeper."
+      "elevation_offset_note": "Sensor sits 5.7 in above nearby street low point; pooling may run deeper.",
+      "coordinates": {
+        "lat": 40.676281,
+        "lon": -73.984089
+      }
     },
     {
       "deployment_id": "BK-hoyt-st-5th-st-007sk0",
@@ -100,15 +108,297 @@
       "recent_event_count": 31,
       "max_depth_inches": 10.35,
       "last_event_date": "2026-11-12",
-      "elevation_offset_note": "Sensor sits 23.5 in above nearby street low point; pooling may run deeper."
+      "elevation_offset_note": "Sensor sits 23.5 in above nearby street low point; pooling may run deeper.",
+      "coordinates": {
+        "lat": 40.676672,
+        "lon": -73.994591
+      }
     }
   ],
   "catch_basins": {
     "nearby_count_250m": 50,
     "nearest_unit_id": "CB306486",
-    "nearest_distance_meters": 52.3
+    "nearest_distance_meters": 52.3,
+    "nearby_points": [
+      {
+        "unit_id": "CB306486",
+        "distance_meters": 52.3,
+        "coordinates": {
+          "lat": 40.679878,
+          "lon": -73.989542
+        }
+      },
+      {
+        "unit_id": "CB306488",
+        "distance_meters": 56.8,
+        "coordinates": {
+          "lat": 40.679908,
+          "lon": -73.989577
+        }
+      },
+      {
+        "unit_id": "CB306485",
+        "distance_meters": 57.5,
+        "coordinates": {
+          "lat": 40.679975,
+          "lon": -73.989477
+        }
+      },
+      {
+        "unit_id": "CB306487",
+        "distance_meters": 61.5,
+        "coordinates": {
+          "lat": 40.679921,
+          "lon": -73.989638
+        }
+      },
+      {
+        "unit_id": "CB306481",
+        "distance_meters": 71.1,
+        "coordinates": {
+          "lat": 40.67933,
+          "lon": -73.989906
+        }
+      },
+      {
+        "unit_id": "CB306478",
+        "distance_meters": 77.9,
+        "coordinates": {
+          "lat": 40.679375,
+          "lon": -73.990008
+        }
+      },
+      {
+        "unit_id": "CB306480",
+        "distance_meters": 79.1,
+        "coordinates": {
+          "lat": 40.679248,
+          "lon": -73.989965
+        }
+      },
+      {
+        "unit_id": "CB306479",
+        "distance_meters": 85.3,
+        "coordinates": {
+          "lat": 40.679289,
+          "lon": -73.990066
+        }
+      },
+      {
+        "unit_id": "CB306490",
+        "distance_meters": 113.5,
+        "coordinates": {
+          "lat": 40.680558,
+          "lon": -73.989206
+        }
+      },
+      {
+        "unit_id": "CB306491",
+        "distance_meters": 116.9,
+        "coordinates": {
+          "lat": 40.680586,
+          "lon": -73.989246
+        }
+      },
+      {
+        "unit_id": "CB306489",
+        "distance_meters": 122.7,
+        "coordinates": {
+          "lat": 40.680643,
+          "lon": -73.98915
+        }
+      },
+      {
+        "unit_id": "CB357671",
+        "distance_meters": 133.2,
+        "coordinates": {
+          "lat": 40.678398,
+          "lon": -73.989585
+        }
+      },
+      {
+        "unit_id": "CB306474",
+        "distance_meters": 139.5,
+        "coordinates": {
+          "lat": 40.678699,
+          "lon": -73.990337
+        }
+      },
+      {
+        "unit_id": "CB305490",
+        "distance_meters": 141.9,
+        "coordinates": {
+          "lat": 40.678302,
+          "lon": -73.989517
+        }
+      },
+      {
+        "unit_id": "CB360143",
+        "distance_meters": 142.8,
+        "coordinates": {
+          "lat": 40.679192,
+          "lon": -73.98748
+        }
+      },
+      {
+        "unit_id": "CB306475",
+        "distance_meters": 143.1,
+        "coordinates": {
+          "lat": 40.678738,
+          "lon": -73.990438
+        }
+      },
+      {
+        "unit_id": "CB350172",
+        "distance_meters": 147.8,
+        "coordinates": {
+          "lat": 40.67906,
+          "lon": -73.987475
+        }
+      },
+      {
+        "unit_id": "CB305489",
+        "distance_meters": 150.2,
+        "coordinates": {
+          "lat": 40.678618,
+          "lon": -73.990412
+        }
+      },
+      {
+        "unit_id": "CB306476",
+        "distance_meters": 153.7,
+        "coordinates": {
+          "lat": 40.678682,
+          "lon": -73.99054
+        }
+      },
+      {
+        "unit_id": "CB306477",
+        "distance_meters": 156.4,
+        "coordinates": {
+          "lat": 40.678627,
+          "lon": -73.99052
+        }
+      },
+      {
+        "unit_id": "CB306661",
+        "distance_meters": 158.4,
+        "coordinates": {
+          "lat": 40.679171,
+          "lon": -73.987296
+        }
+      },
+      {
+        "unit_id": "CB306664",
+        "distance_meters": 160.4,
+        "coordinates": {
+          "lat": 40.678424,
+          "lon": -73.987904
+        }
+      },
+      {
+        "unit_id": "CB306669",
+        "distance_meters": 161.6,
+        "coordinates": {
+          "lat": 40.67853,
+          "lon": -73.987733
+        }
+      },
+      {
+        "unit_id": "CB306671",
+        "distance_meters": 161.8,
+        "coordinates": {
+          "lat": 40.678101,
+          "lon": -73.988823
+        }
+      },
+      {
+        "unit_id": "CB306662",
+        "distance_meters": 162.2,
+        "coordinates": {
+          "lat": 40.67911,
+          "lon": -73.987272
+        }
+      },
+      {
+        "unit_id": "CB306666",
+        "distance_meters": 166.7,
+        "coordinates": {
+          "lat": 40.678413,
+          "lon": -73.987806
+        }
+      },
+      {
+        "unit_id": "CB306668",
+        "distance_meters": 167.7,
+        "coordinates": {
+          "lat": 40.678467,
+          "lon": -73.987713
+        }
+      },
+      {
+        "unit_id": "CB306665",
+        "distance_meters": 167.8,
+        "coordinates": {
+          "lat": 40.678386,
+          "lon": -73.987828
+        }
+      },
+      {
+        "unit_id": "CB306667",
+        "distance_meters": 170.3,
+        "coordinates": {
+          "lat": 40.678401,
+          "lon": -73.987761
+        }
+      },
+      {
+        "unit_id": "CB306324",
+        "distance_meters": 172.9,
+        "coordinates": {
+          "lat": 40.678003,
+          "lon": -73.988803
+        }
+      }
+    ]
   },
   "green_infrastructure": [
+    {
+      "asset_id": "189070",
+      "asset_type": "ROWSGS",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "Construction and Planting in Greenstreets",
+      "distance_meters": 147.6,
+      "coordinates": {
+        "lat": 40.678723,
+        "lon": -73.990488
+      }
+    },
+    {
+      "asset_id": "186722",
+      "asset_type": "Green Roof",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "317 HOYT STREET",
+      "distance_meters": 253.2,
+      "coordinates": {
+        "lat": 40.680408,
+        "lon": -73.991885
+      }
+    },
+    {
+      "asset_id": "185515",
+      "asset_type": "ROWB",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "Sponge Park",
+      "distance_meters": 285.2,
+      "coordinates": {
+        "lat": 40.677994,
+        "lon": -73.991809
+      }
+    },
     {
       "asset_id": "106043",
       "asset_type": "Porous Concrete",
@@ -131,6 +421,18 @@
       "coordinates": {
         "lat": 40.682384,
         "lon": -73.98908
+      }
+    },
+    {
+      "asset_id": "185516",
+      "asset_type": "Rain Garden",
+      "status": "Constructed",
+      "sewer_type": "Combined",
+      "project_name": "Sponge Park",
+      "distance_meters": 336.6,
+      "coordinates": {
+        "lat": 40.676701,
+        "lon": -73.990497
       }
     },
     {
@@ -168,24 +470,100 @@
         "lat": 40.682826,
         "lon": -73.990244
       }
+    },
+    {
+      "asset_id": "106034",
+      "asset_type": "Rain Garden",
+      "status": "Constructed (In Guarantee)",
+      "sewer_type": "Combined",
+      "project_name": "Gowanus Houses",
+      "distance_meters": 382.4,
+      "coordinates": {
+        "lat": 40.682843,
+        "lon": -73.987846
+      }
+    },
+    {
+      "asset_id": "106039",
+      "asset_type": "Subsurface Storage",
+      "status": "Constructed (In Guarantee)",
+      "sewer_type": "Combined",
+      "project_name": "Gowanus Houses",
+      "distance_meters": 396.3,
+      "coordinates": {
+        "lat": 40.683103,
+        "lon": -73.989068
+      }
+    },
+    {
+      "asset_id": "104559",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "OGI Design Area 1 (RH-034)",
+      "distance_meters": 414.9,
+      "coordinates": {
+        "lat": 40.682817,
+        "lon": -73.986755
+      }
+    },
+    {
+      "asset_id": "104560",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "OGI Design Area 1 (RH-034)",
+      "distance_meters": 415.1,
+      "coordinates": {
+        "lat": 40.682791,
+        "lon": -73.986691
+      }
+    },
+    {
+      "asset_id": "104535",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "OGI Design Area 1 (RH-034)",
+      "distance_meters": 463.2,
+      "coordinates": {
+        "lat": 40.68245,
+        "lon": -73.985179
+      }
+    },
+    {
+      "asset_id": "106030",
+      "asset_type": "Subsurface Storage",
+      "status": "Constructed (In Guarantee)",
+      "sewer_type": "Combined",
+      "project_name": "Gowanus Houses",
+      "distance_meters": 490.4,
+      "coordinates": {
+        "lat": 40.683831,
+        "lon": -73.987762
+      }
     }
   ],
   "nearest_outfall": {
-    "unit_id": "RH-010",
-    "outfall_type": "CSO",
-    "receiving_water": "EAST RIVER",
+    "unit_id": "RH-587",
+    "outfall_type": "DIRECT",
+    "receiving_water": "GOWANUS CANAL",
     "treatment_plant": "RH",
-    "distance_meters": 2383.9
+    "distance_meters": 468.1,
+    "coordinates": {
+      "lat": 40.676041,
+      "lon": -73.992197
+    }
   },
   "recent_permits": [],
   "complaints_311": {
     "total_90d_within_400m": 100,
     "top_complaint_types": {
       "Noise": 69,
-      "Water Maintenance": 11,
-      "Sewer Maintenance": 8,
-      "Lead": 6,
-      "Water Quality": 2
+      "Sewer Maintenance": 15,
+      "Water Maintenance": 13,
+      "Lead": 2,
+      "Air Quality": 1
     }
   },
   "sources": [
@@ -193,7 +571,7 @@
       "source_id": "geosearch-v2",
       "source_name": "NYC Planning GeoSearch v2",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 1,
       "note": null
     },
@@ -201,7 +579,7 @@
       "source_id": "64uk-42ks",
       "source_name": "NYC PLUTO",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 1,
       "note": null
     },
@@ -209,7 +587,7 @@
       "source_id": "jqfp-uff7",
       "source_name": "DEP Lead Service Line Coordinates",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 1,
       "note": null
     },
@@ -217,7 +595,7 @@
       "source_id": "bkwf-xfky",
       "source_name": "DEP Distribution Water Quality",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 25,
       "note": null
     },
@@ -225,7 +603,7 @@
       "source_id": "2w2g-fk3i",
       "source_name": "NYCDEP Citywide Catch Basins",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 50,
       "note": null
     },
@@ -233,15 +611,15 @@
       "source_id": "df32-vzax",
       "source_name": "DEP Green Infrastructure (Point Layer)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
-      "record_count": 10,
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
+      "record_count": 16,
       "note": null
     },
     {
       "source_id": "8rjn-kpsh",
       "source_name": "DEP Citywide Outfalls",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 10,
       "note": null
     },
@@ -249,7 +627,7 @@
       "source_id": "hphy-6g7m",
       "source_name": "DEP Water & Sewer Permits",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 0,
       "note": null
     },
@@ -257,7 +635,7 @@
       "source_id": "erm2-nwe9",
       "source_name": "NYC 311 Service Requests (DEP)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 100,
       "note": null
     },
@@ -265,7 +643,7 @@
       "source_id": "kb2e-tjy3",
       "source_name": "FloodNet Sensor Deployment Metadata",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 496,
       "note": null
     },
@@ -273,7 +651,7 @@
       "source_id": "aq7i-eu5q",
       "source_name": "FloodNet Street Flooding Events",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:32Z",
+      "fetched_at_utc": "2026-12-30T17:04:51Z",
       "record_count": 44,
       "note": null
     }

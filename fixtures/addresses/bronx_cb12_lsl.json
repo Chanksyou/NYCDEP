@@ -82,13 +82,259 @@
       "recent_event_count": 1,
       "max_depth_inches": 4.53,
       "last_event_date": "2025-10-30",
-      "elevation_offset_note": "Sensor sits 7.8 in above nearby street low point; pooling may run deeper."
+      "elevation_offset_note": "Sensor sits 7.8 in above nearby street low point; pooling may run deeper.",
+      "coordinates": {
+        "lat": 40.87613,
+        "lon": -73.85103
+      }
     }
   ],
   "catch_basins": {
     "nearby_count_250m": 46,
     "nearest_unit_id": "CB209562",
-    "nearest_distance_meters": 38.8
+    "nearest_distance_meters": 38.8,
+    "nearby_points": [
+      {
+        "unit_id": "CB209562",
+        "distance_meters": 38.8,
+        "coordinates": {
+          "lat": 40.886504,
+          "lon": -73.861325
+        }
+      },
+      {
+        "unit_id": "CB209563",
+        "distance_meters": 48.3,
+        "coordinates": {
+          "lat": 40.885866,
+          "lon": -73.861678
+        }
+      },
+      {
+        "unit_id": "CB209566",
+        "distance_meters": 51.6,
+        "coordinates": {
+          "lat": 40.886306,
+          "lon": -73.861085
+        }
+      },
+      {
+        "unit_id": "CB209567",
+        "distance_meters": 51.9,
+        "coordinates": {
+          "lat": 40.886401,
+          "lon": -73.861096
+        }
+      },
+      {
+        "unit_id": "CB209564",
+        "distance_meters": 59.3,
+        "coordinates": {
+          "lat": 40.885803,
+          "lon": -73.861443
+        }
+      },
+      {
+        "unit_id": "CB209565",
+        "distance_meters": 70.4,
+        "coordinates": {
+          "lat": 40.885706,
+          "lon": -73.861407
+        }
+      },
+      {
+        "unit_id": "CB209303",
+        "distance_meters": 84.1,
+        "coordinates": {
+          "lat": 40.885559,
+          "lon": -73.861498
+        }
+      },
+      {
+        "unit_id": "CB226238",
+        "distance_meters": 102.0,
+        "coordinates": {
+          "lat": 40.886822,
+          "lon": -73.862696
+        }
+      },
+      {
+        "unit_id": "CB226237",
+        "distance_meters": 103.0,
+        "coordinates": {
+          "lat": 40.886883,
+          "lon": -73.862652
+        }
+      },
+      {
+        "unit_id": "CB209568",
+        "distance_meters": 115.2,
+        "coordinates": {
+          "lat": 40.887002,
+          "lon": -73.860692
+        }
+      },
+      {
+        "unit_id": "CB209815",
+        "distance_meters": 116.4,
+        "coordinates": {
+          "lat": 40.88624,
+          "lon": -73.863081
+        }
+      },
+      {
+        "unit_id": "CB209561",
+        "distance_meters": 120.1,
+        "coordinates": {
+          "lat": 40.887211,
+          "lon": -73.860933
+        }
+      },
+      {
+        "unit_id": "CB209569",
+        "distance_meters": 122.4,
+        "coordinates": {
+          "lat": 40.887086,
+          "lon": -73.860679
+        }
+      },
+      {
+        "unit_id": "CB209306",
+        "distance_meters": 123.4,
+        "coordinates": {
+          "lat": 40.886086,
+          "lon": -73.863139
+        }
+      },
+      {
+        "unit_id": "CB209570",
+        "distance_meters": 126.8,
+        "coordinates": {
+          "lat": 40.887153,
+          "lon": -73.860697
+        }
+      },
+      {
+        "unit_id": "CB225367",
+        "distance_meters": 137.0,
+        "coordinates": {
+          "lat": 40.885106,
+          "lon": -73.8621
+        }
+      },
+      {
+        "unit_id": "CB225368",
+        "distance_meters": 141.7,
+        "coordinates": {
+          "lat": 40.885032,
+          "lon": -73.861865
+        }
+      },
+      {
+        "unit_id": "CB226250",
+        "distance_meters": 143.5,
+        "coordinates": {
+          "lat": 40.887514,
+          "lon": -73.862277
+        }
+      },
+      {
+        "unit_id": "CB226249",
+        "distance_meters": 145.4,
+        "coordinates": {
+          "lat": 40.887558,
+          "lon": -73.862171
+        }
+      },
+      {
+        "unit_id": "CB225369",
+        "distance_meters": 150.1,
+        "coordinates": {
+          "lat": 40.884953,
+          "lon": -73.861806
+        }
+      },
+      {
+        "unit_id": "CB225370",
+        "distance_meters": 158.9,
+        "coordinates": {
+          "lat": 40.884874,
+          "lon": -73.861821
+        }
+      },
+      {
+        "unit_id": "CB215925",
+        "distance_meters": 170.0,
+        "coordinates": {
+          "lat": 40.885461,
+          "lon": -73.863389
+        }
+      },
+      {
+        "unit_id": "CB215908",
+        "distance_meters": 171.3,
+        "coordinates": {
+          "lat": 40.885357,
+          "lon": -73.863311
+        }
+      },
+      {
+        "unit_id": "CB209816",
+        "distance_meters": 176.8,
+        "coordinates": {
+          "lat": 40.885283,
+          "lon": -73.860083
+        }
+      },
+      {
+        "unit_id": "CB208640",
+        "distance_meters": 183.6,
+        "coordinates": {
+          "lat": 40.885136,
+          "lon": -73.86015
+        }
+      },
+      {
+        "unit_id": "CB209572",
+        "distance_meters": 196.9,
+        "coordinates": {
+          "lat": 40.887718,
+          "lon": -73.860296
+        }
+      },
+      {
+        "unit_id": "CB209560",
+        "distance_meters": 202.3,
+        "coordinates": {
+          "lat": 40.887895,
+          "lon": -73.860543
+        }
+      },
+      {
+        "unit_id": "CB226253",
+        "distance_meters": 212.8,
+        "coordinates": {
+          "lat": 40.88821,
+          "lon": -73.86185
+        }
+      },
+      {
+        "unit_id": "CB228483",
+        "distance_meters": 212.8,
+        "coordinates": {
+          "lat": 40.887881,
+          "lon": -73.860274
+        }
+      },
+      {
+        "unit_id": "CB209829",
+        "distance_meters": 217.3,
+        "coordinates": {
+          "lat": 40.886601,
+          "lon": -73.859145
+        }
+      }
+    ]
   },
   "green_infrastructure": [
     {
@@ -128,6 +374,42 @@
       }
     },
     {
+      "asset_id": "98506",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 180.0,
+      "coordinates": {
+        "lat": 40.885406,
+        "lon": -73.863484
+      }
+    },
+    {
+      "asset_id": "98502",
+      "asset_type": "ROWRG",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 187.2,
+      "coordinates": {
+        "lat": 40.885449,
+        "lon": -73.863621
+      }
+    },
+    {
+      "asset_id": "98501",
+      "asset_type": "ROWB",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 223.5,
+      "coordinates": {
+        "lat": 40.885637,
+        "lon": -73.864209
+      }
+    },
+    {
       "asset_id": "132020",
       "asset_type": "ROWB",
       "status": "Constructed (Full Maintenance)",
@@ -140,15 +422,99 @@
       }
     },
     {
-      "asset_id": "131926",
-      "asset_type": "ROWB",
+      "asset_id": "171195",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
       "status": "Constructed (Full Maintenance)",
       "sewer_type": "Combined",
-      "project_name": "EDC HP-014 Phase 1",
-      "distance_meters": 262.8,
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 270.0,
       "coordinates": {
-        "lat": 40.887243,
-        "lon": -73.858833
+        "lat": 40.886804,
+        "lon": -73.864841
+      }
+    },
+    {
+      "asset_id": "171376",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 280.1,
+      "coordinates": {
+        "lat": 40.88684,
+        "lon": -73.864953
+      }
+    },
+    {
+      "asset_id": "171375",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 289.7,
+      "coordinates": {
+        "lat": 40.886874,
+        "lon": -73.86506
+      }
+    },
+    {
+      "asset_id": "171153",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 299.2,
+      "coordinates": {
+        "lat": 40.886908,
+        "lon": -73.865166
+      }
+    },
+    {
+      "asset_id": "183295",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 302.1,
+      "coordinates": {
+        "lat": 40.88675,
+        "lon": -73.865244
+      }
+    },
+    {
+      "asset_id": "183291",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 306.9,
+      "coordinates": {
+        "lat": 40.887456,
+        "lon": -73.865014
+      }
+    },
+    {
+      "asset_id": "183298",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 308.2,
+      "coordinates": {
+        "lat": 40.885467,
+        "lon": -73.865195
+      }
+    },
+    {
+      "asset_id": "183297",
+      "asset_type": "ROW Infiltration Basin with Concrete Top",
+      "status": "Constructed (Full Maintenance)",
+      "sewer_type": "Combined",
+      "project_name": "EDC HP-007 Phase 1",
+      "distance_meters": 358.1,
+      "coordinates": {
+        "lat": 40.88583,
+        "lon": -73.865913
       }
     }
   ],
@@ -157,7 +523,11 @@
     "outfall_type": "DIRECT",
     "receiving_water": "BRONX RIVER",
     "treatment_plant": "HP",
-    "distance_meters": 1072.3
+    "distance_meters": 1072.3,
+    "coordinates": {
+      "lat": 40.878045,
+      "lon": -73.868293
+    }
   },
   "recent_permits": [],
   "complaints_311": {
@@ -175,7 +545,7 @@
       "source_id": "geosearch-v2",
       "source_name": "NYC Planning GeoSearch v2",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 1,
       "note": null
     },
@@ -183,7 +553,7 @@
       "source_id": "64uk-42ks",
       "source_name": "NYC PLUTO",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 1,
       "note": null
     },
@@ -191,7 +561,7 @@
       "source_id": "jqfp-uff7",
       "source_name": "DEP Lead Service Line Coordinates",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 1,
       "note": null
     },
@@ -199,7 +569,7 @@
       "source_id": "bkwf-xfky",
       "source_name": "DEP Distribution Water Quality",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 25,
       "note": null
     },
@@ -207,7 +577,7 @@
       "source_id": "2w2g-fk3i",
       "source_name": "NYCDEP Citywide Catch Basins",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 46,
       "note": null
     },
@@ -215,15 +585,15 @@
       "source_id": "df32-vzax",
       "source_name": "DEP Green Infrastructure (Point Layer)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
-      "record_count": 10,
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
+      "record_count": 25,
       "note": null
     },
     {
       "source_id": "8rjn-kpsh",
       "source_name": "DEP Citywide Outfalls",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 10,
       "note": null
     },
@@ -231,7 +601,7 @@
       "source_id": "hphy-6g7m",
       "source_name": "DEP Water & Sewer Permits",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 0,
       "note": null
     },
@@ -239,7 +609,7 @@
       "source_id": "erm2-nwe9",
       "source_name": "NYC 311 Service Requests (DEP)",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 26,
       "note": null
     },
@@ -247,7 +617,7 @@
       "source_id": "kb2e-tjy3",
       "source_name": "FloodNet Sensor Deployment Metadata",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 496,
       "note": null
     },
@@ -255,7 +625,7 @@
       "source_id": "aq7i-eu5q",
       "source_name": "FloodNet Street Flooding Events",
       "status": "fixture",
-      "fetched_at_utc": "2026-12-30T16:16:28Z",
+      "fetched_at_utc": "2026-12-30T17:04:47Z",
       "record_count": 1,
       "note": null
     }

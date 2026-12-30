@@ -195,6 +195,10 @@ def fetch_floodnet_with_events(
                 max_depth_inches=round(max(depths), 2) if depths else None,
                 last_event_date=dates[0] if dates else None,
                 elevation_offset_note=note,
+                coordinates=Coordinates(
+                    lat=round(float(r.get("latitude") or r["lat"]), 6),
+                    lon=round(float(r.get("longitude") or r["lon"]), 6),
+                ),
             )
         )
     return out

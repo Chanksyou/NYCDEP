@@ -1,15 +1,17 @@
 # Session Handoff (Keep < 50 Lines)
 
 - **Last Updated:** 2026-12-30
-- **Current Stage:** Public Google Cloud Run Deployment (`us-east1`) — LIVE & VERIFIED
+- **Current Stage:** Live Public Cloud Run Deployment + Interactive DEP Geospatial Layers (`us-east1`)
 - **Live Public URLs (Google Cloud Run, `us-east1`):**
-  - Web App (Next.js + same-origin `/api/*` proxy): `https://myblock-dep-web-794838783182.us-east1.run.app`
-  - FastAPI Backend (live NYC GeoSearch + Socrata + deterministic rules + citation-locked AI): `https://myblock-dep-api-794838783182.us-east1.run.app`
+  - Custom Web App URL: `https://myblock-dep.cloud.run` (default: `https://myblock-dep-web-794838783182.us-east1.run.app`)
+  - FastAPI Backend: `https://myblock-dep-api-794838783182.us-east1.run.app`
+- **Recent Upgrade (Interactive DEP Map Layers):**
+  - Extended `dep_contracts` (`CatchBasinPoint`, `FloodNetSensorSummary.coordinates`, `OutfallSummary.coordinates`) with zero-drift TS codegen.
+  - Wired real NYC Open Data coordinates across all 4 DEP asset layers (up to 30 Catch Basins within 250 m, up to 15 Green Infrastructure rain gardens, FloodNet sensors with peak storm depths, and waterfront DEP Outfalls).
+  - Upgraded MapLibre GL with native GeoJSON overlays (250 m Catch Basin radius + parcel-to-outfall drainage vector), auto-fit layer framing, live count dock, and frosted-glass DEP Asset Inspector card.
 - **Verified Gates (All Green):**
-  - `make check-all`: **PASS** (95 pytest tests, strict `mypy`, `ruff`, `arch_lint`, zero-drift TS codegen)
-  - `uv run python evals/runner.py`: **55/55 (100.0%)** end-to-end Anti-MyCity black-box suite
-  - `make check-web`: **PASS** (`tsc --noEmit`, `eslint --max-warnings=0`, 5/5 Vitest, `next build`)
-  - Live Cloud Run verification: `Ready: True` on both services; HTTP 200 on `/` HTML, `/api/v1/dossier` live NYC Open Data, and `/api/v1/ask` citation-locked refusal guardrails.
+  - `make check-all`: **PASS** (95 pytest tests, strict `mypy`, `ruff`, `arch_lint`, zero-drift codegen)
+  - `make check-web`: **PASS** (`tsc --noEmit`, `eslint --max-warnings=0`, 6/6 Vitest, `next build`)
 
 ## Next Recommended Action
-Optionally map a free `<subdomain>.cloud.run` custom URL (e.g., `myblock-dep.cloud.run`), connect an optional live LLM API key (`LLM_PROVIDER=openai_compatible`), or have a clean-context Evaluator flip `verified_by_evaluator: true` in `state/feature_list.json`.
+Portfolio & NYC DEP outreach polish (deep links, 1-page printable dossier, live README) or clean-context cross-model evaluation of `https://myblock-dep.cloud.run`.

@@ -30,6 +30,7 @@
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 7px 13px;
   border-radius: var(--radius-pill);
@@ -53,6 +54,7 @@
   height: 9px;
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .dotAddress {
@@ -66,10 +68,17 @@
 
 .dotFlood {
   background: var(--flood-amber);
+  border-radius: 2px;
+  transform: rotate(45deg);
 }
 
 .dotBasin {
   background: var(--water-aqua);
+}
+
+.dotOutfall {
+  background: var(--dep-deep);
+  border-radius: 3px;
 }
 
 .recenterBtn {
@@ -113,11 +122,14 @@
 }
 
 .layerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 0;
   background: transparent;
   color: var(--ink-secondary);
   border-radius: var(--radius-pill);
-  padding: 6px 12px;
+  padding: 6px 11px;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -135,6 +147,21 @@
 }
 
 .layerBtnActive:hover {
+  color: var(--ink-inverse);
+}
+
+.layerCount {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 59, 92, 0.08);
+  color: var(--dep-deep);
+}
+
+.layerCountActive {
+  background: rgba(255, 255, 255, 0.22);
   color: var(--ink-inverse);
 }
 
@@ -156,29 +183,129 @@
   display: block;
 }
 
-.fallbackPopup {
+/* Frosted-Glass DEP Asset Inspector Card */
+.assetCard {
   position: absolute;
   bottom: 72px;
   inset-inline-start: 16px;
-  z-index: 12;
-  max-width: 280px;
-  background: var(--surface-card);
+  z-index: 14;
+  width: min(320px, calc(100% - 32px));
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border-water);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-float);
-  padding: 12px 14px;
+  padding: 13px 14px;
   font-size: 12.5px;
 }
 
-.popupTitle {
-  font-weight: 700;
-  color: var(--dep-deep);
-  margin-block-end: 4px;
+.assetCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 8px;
 }
 
-.popupMeta {
+.assetBadges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.assetTypeBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.assetSourceChip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  background: var(--bg-mist);
+  border: 1px solid var(--border-water);
+  border-radius: var(--radius-pill);
+  padding: 1px 7px;
+}
+
+.assetCloseBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-water);
+  border-radius: 50%;
+  background: var(--surface-card);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.assetCloseBtn:hover {
+  color: var(--dep-deep);
+  background: var(--bg-mist);
+}
+
+.popupTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dep-deep);
+  line-height: 1.25;
+}
+
+.popupSubtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--ink-secondary);
   font-size: 12px;
+  margin-block: 3px 10px;
+}
+
+.assetFactsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-mist);
+  border: 1px solid var(--border-water);
+}
+
+.assetFact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.assetFact dt {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.assetFact dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dep-deep);
+  word-break: break-word;
+}
+
+.assetNote {
+  margin: 9px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
 }
 
 @media (max-width: 767px) {
@@ -192,5 +319,10 @@
   .layerDock {
     bottom: 76px;
     inset-inline-end: 12px;
+  }
+
+  .assetCard {
+    bottom: 126px;
+    inset-inline-start: 12px;
   }
 }

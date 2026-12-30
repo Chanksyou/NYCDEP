@@ -193,4 +193,28 @@ describe("MyBlock DEP Civic Frontend", () => {
     );
     expect(createUrlSpy).toHaveBeenCalled();
   });
+
+  it("toggles interactive DEP map asset layers and opens the frosted-glass Asset Inspector card", async () => {
+    const user = userEvent.setup();
+    render(<MyBlockApp />);
+
+    const layerDock = screen.getByRole("group", { name: /Map layer switcher/i });
+    expect(within(layerDock).getByRole("button", { name: /Basins/i })).toBeInTheDocument();
+    expect(within(layerDock).getByRole("button", { name: /FloodNet/i })).toBeInTheDocument();
+    expect(within(layerDock).getByRole("button", { name: /Rain Gardens/i })).toBeInTheDocument();
+    expect(within(layerDock).getByRole("button", { name: /Outfall/i })).toBeInTheDocument();
+
+    // Filter to Outfall layer and open its Asset Inspector card
+    await user.click(within(layerDock).getByRole("button", { name: /Outfall/i }));
+    const outfallPin = screen.getByRole("button", { name: /DEP Outfall/i });
+    await user.click(outfallPin);
+
+    const card = screen.getByRole("dialog", { name: /DEP Asset Details/i });
+    expect(within(card).getByText("8rjn-kpsh")).toBeInTheDocument();
+    expect(within(card).getByText(/Receiving Water/i)).toBeInTheDocument();
+
+    // Close inspector card
+    await user.click(within(card).getByRole("button", { name: /Close asset details/i }));
+    expect(screen.queryByRole("dialog", { name: /DEP Asset Details/i })).not.toBeInTheDocument();
+  });
 });

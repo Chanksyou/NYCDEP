@@ -89,7 +89,7 @@ def build_dossier_query_specs(
             {
                 "$select": SOCRATA_SELECTS["df32-vzax"],
                 "$where": f"within_circle(the_geom, {lat}, {lon}, 500)",
-                "$limit": 10,
+                "$limit": 25,
             },
         ),
         (

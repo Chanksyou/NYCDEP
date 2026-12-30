@@ -61,6 +61,7 @@ class FloodNetSensorSummary(BaseModel):
     max_depth_inches: float | None = Field(default=None, ge=0)
     last_event_date: str | None = None
     elevation_offset_note: str | None = None
+    coordinates: Coordinates | None = None
 
 
 class GreenInfraAsset(BaseModel):
@@ -73,10 +74,17 @@ class GreenInfraAsset(BaseModel):
     coordinates: Coordinates
 
 
+class CatchBasinPoint(BaseModel):
+    unit_id: str
+    distance_meters: float = Field(..., ge=0)
+    coordinates: Coordinates
+
+
 class CatchBasinSummary(BaseModel):
     nearby_count_250m: int = Field(default=0, ge=0)
     nearest_unit_id: str | None = None
     nearest_distance_meters: float | None = Field(default=None, ge=0)
+    nearby_points: list[CatchBasinPoint] = Field(default_factory=list)
 
 
 class OutfallSummary(BaseModel):
@@ -85,6 +93,7 @@ class OutfallSummary(BaseModel):
     receiving_water: str | None = None
     treatment_plant: str | None = None
     distance_meters: float = Field(..., ge=0)
+    coordinates: Coordinates | None = None
 
 
 class PermitRecord(BaseModel):
