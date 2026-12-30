@@ -1,0 +1,114 @@
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-canvas);
+}
+
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(380px, 40%) 1fr;
+  min-height: calc(100dvh - var(--topbar-height));
+}
+
+.leftPanel {
+  padding: 18px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  max-height: calc(100dvh - var(--topbar-height));
+  background: var(--surface-canvas);
+  border-inline-end: 1px solid var(--border-water);
+}
+
+.rightPanel {
+  position: sticky;
+  top: var(--topbar-height);
+  height: calc(100dvh - var(--topbar-height));
+}
+
+.footerNote {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  padding-block-start: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mobileToggleBar {
+  display: none;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .workspace {
+    grid-template-columns: 50% 50%;
+  }
+
+  .leftPanel {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .leftPanel {
+    max-height: none;
+    overflow-y: visible;
+    padding: 14px 14px 86px;
+    border-inline-end: 0;
+  }
+
+  .rightPanel {
+    position: relative;
+    top: 0;
+    height: calc(100dvh - 140px);
+  }
+
+  .hiddenOnMobile {
+    display: none;
+  }
+
+  .mobileToggleBar {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: var(--radius-pill);
+    background: var(--dep-deep);
+    box-shadow: var(--shadow-float);
+  }
+
+  .mobileToggleBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: 18px;
+    border-radius: var(--radius-pill);
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mobileToggleBtnActive {
+    background: var(--surface-card);
+    color: var(--dep-deep);
+  }
+}

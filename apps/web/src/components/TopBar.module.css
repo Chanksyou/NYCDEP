@@ -1,0 +1,315 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: var(--topbar-height);
+  background: linear-gradient(95deg, var(--dep-deep) 0%, var(--dep-blue) 68%, var(--dep-blue-bright) 100%);
+  color: var(--ink-inverse);
+  box-shadow: 0 2px 12px rgba(10, 59, 92, 0.22);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--topbar-height);
+  padding-inline: 16px;
+  padding-block: 6px;
+  flex-wrap: wrap;
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.logoMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brandName {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-inverse);
+}
+
+.brandDisclosure {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(224, 245, 251, 0.88);
+  letter-spacing: 0.01em;
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 360px;
+  min-width: 190px;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink-primary);
+  border-radius: var(--radius-pill);
+  padding-inline: 12px 6px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 8px rgba(10, 59, 92, 0.16);
+}
+
+.searchForm:focus-within {
+  box-shadow: 0 0 0 2px var(--water-aqua);
+}
+
+.searchIcon {
+  color: var(--dep-blue);
+  flex-shrink: 0;
+  margin-inline-end: 8px;
+}
+
+.searchInput {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--ink-secondary);
+}
+
+.searchSubmit {
+  border: 0;
+  background: var(--dep-blue);
+  color: var(--ink-inverse);
+  border-radius: var(--radius-pill);
+  padding-inline: 11px;
+  height: 28px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease;
+}
+
+.searchSubmit:hover {
+  background: var(--dep-deep);
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-water);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  z-index: 60;
+}
+
+.suggestionItem {
+  width: 100%;
+  text-align: start;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.suggestionItem:hover,
+.suggestionItem:focus-visible {
+  background: var(--surface-pill);
+}
+
+.suggestionPrimary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.suggestionSecondary {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.boroughNav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 2px;
+}
+
+.boroughNav::-webkit-scrollbar {
+  display: none;
+}
+
+.boroughPill {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink-inverse);
+  border-radius: var(--radius-pill);
+  padding-inline: 11px;
+  height: 32px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.boroughPill:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.boroughPillActive {
+  background: var(--surface-card);
+  color: var(--dep-deep);
+  border-color: var(--surface-card);
+  box-shadow: 0 2px 6px rgba(10, 59, 92, 0.2);
+}
+
+.boroughPillActive:hover {
+  background: var(--surface-card);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.langWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-pill);
+  padding-inline: 9px 6px;
+  height: 34px;
+}
+
+.langIcon {
+  color: #e0f5fb;
+  margin-inline-end: 4px;
+  pointer-events: none;
+}
+
+.langSelect {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-inverse);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding-inline-end: 16px;
+  cursor: pointer;
+  outline: none;
+}
+
+.langSelect option {
+  color: var(--ink-primary);
+  background: var(--surface-card);
+}
+
+.langChevron {
+  position: absolute;
+  inset-inline-end: 8px;
+  pointer-events: none;
+  color: #e0f5fb;
+}
+
+.trustButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(124, 200, 230, 0.65);
+  background: rgba(0, 165, 207, 0.28);
+  backdrop-filter: blur(8px);
+  color: var(--ink-inverse);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.trustButton:hover {
+  background: rgba(0, 165, 207, 0.44);
+}
+
+.trustDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.28);
+}
+
+@media (max-width: 1100px) {
+  .inner {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .brandDisclosure {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .searchWrap {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .boroughNav {
+    order: 4;
+    width: 100%;
+  }
+
+  .actions {
+    order: 2;
+  }
+
+  .trustButton {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}

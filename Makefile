@@ -49,4 +49,4 @@ check-web:
 check-all: check-stage0 check-geodata check-rules check-ai check-api check-evals
 
 dev-smoke:
-	$(UV) run python -c "print('Stage 0 complete — Stage 1/2 will wire live FastAPI /healthz smoke boot here.')"
+	PYTHONPATH=packages/contracts/python:. $(UV) run python -c "from fastapi.testclient import TestClient; from services.api.main import app; c = TestClient(app); assert c.get('/healthz').status_code == 200; assert len(c.get('/api/v1/addresses/demo').json()) == 5; assert c.get('/api/v1/trust/ll35').status_code == 200; print('dev-smoke: OK (healthz + 5-borough demo + LL35 trust verified)')"

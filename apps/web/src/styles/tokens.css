@@ -1,0 +1,50 @@
+/* MyBlock DEP — Civic UI Design System v2 (NYC DEP Palette + Water Flair)
+ * All foreground/background ink pairs meet WCAG 2.1 AA (>= 4.5:1).
+ */
+
+:root {
+  /* Water-Mist Surfaces */
+  --surface-canvas: #F2F8FB;           /* Soft Catskill mist background */
+  --surface-canvas-alt: #EAF4F9;       /* Drawer / secondary tinted backdrop */
+  --surface-card: #FFFFFF;             /* Pure white elevated card */
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface-pill: #EDF6FA;             /* Soft water-tinted chip well */
+  --border-water: #D6E8F2;             /* Whisper-soft ice-blue hairline */
+  --border-focus: #0072B5;             /* Crisp DEP blue focus ring */
+
+  /* Official-Inspired NYC DEP Blues & Water Flair */
+  --dep-deep: #0A3B5C;                 /* Deep Catskill reservoir blue */
+  --dep-blue: #0066A1;                 /* Iconic NYC DEP primary water blue */
+  --dep-blue-bright: #0072B5;          /* Interactive buttons & active tabs */
+  --water-aqua: #00A5CF;               /* Luminous aqua gauges, ripple rings, active accents */
+  --water-aqua-soft: #E0F5FB;          /* Subtle aqua glow & citation chips */
+  --water-canal: #7CC8E6;              /* Map waterways (Gowanus, East River, Hudson) */
+
+  /* Semantic Environmental Accents */
+  --gi-emerald: #1E824C;               /* Rain gardens, Likely Eligible, 100% eval ring */
+  --gi-emerald-soft: #E8F7EE;
+  --flood-amber: #C26A0A;              /* FloodNet beacons, Unknown LSL status */
+  --flood-amber-soft: #FEF5E6;
+  --alert-crimson: #B91C1C;            /* Confirmed Lead LSL, emergency water main break */
+  --alert-crimson-soft: #FEECEC;
+
+  /* Ink */
+  --ink-primary: #0D2438;              /* Deep reservoir ink (>= 15:1 on white) */
+  --ink-secondary: #48647A;            /* Calm slate-blue secondary (>= 6.1:1 on white) */
+  --ink-inverse: #FFFFFF;
+
+  /* Typography */
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Radii */
+  --topbar-height: 56px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Soft Water Elevation */
+  --shadow-card: 0 2px 12px rgba(0, 90, 141, 0.06);
+  --shadow-float: 0 8px 28px rgba(0, 90, 141, 0.12);
+}

@@ -1,0 +1,196 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  background: linear-gradient(160deg, #e7f3f9 0%, #f2f8fb 60%, #e0f1f8 100%);
+  overflow: hidden;
+}
+
+.mapCanvas {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+}
+
+.topOverlay {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 56px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.legendPill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-water);
+  box-shadow: var(--shadow-card);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dep-deep);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotAddress {
+  background: var(--dep-blue);
+  box-shadow: 0 0 0 3px rgba(0, 165, 207, 0.32);
+}
+
+.dotGarden {
+  background: var(--gi-emerald);
+}
+
+.dotFlood {
+  background: var(--flood-amber);
+}
+
+.dotBasin {
+  background: var(--water-aqua);
+}
+
+.recenterBtn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding-inline: 11px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-water);
+  box-shadow: var(--shadow-card);
+  color: var(--dep-deep);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recenterBtn:hover {
+  background: var(--surface-card);
+}
+
+.layerDock {
+  position: absolute;
+  bottom: 18px;
+  inset-inline-end: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-water);
+  box-shadow: var(--shadow-float);
+  max-width: calc(100% - 28px);
+  overflow-x: auto;
+}
+
+.layerBtn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.layerBtn:hover {
+  color: var(--dep-deep);
+}
+
+.layerBtnActive {
+  background: var(--dep-blue);
+  color: var(--ink-inverse);
+}
+
+.layerBtnActive:hover {
+  color: var(--ink-inverse);
+}
+
+/* Fallback interactive vector map when WebGL is unavailable */
+.fallbackSurface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fallbackSvg {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  display: block;
+}
+
+.fallbackPopup {
+  position: absolute;
+  bottom: 72px;
+  inset-inline-start: 16px;
+  z-index: 12;
+  max-width: 280px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-water);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  padding: 12px 14px;
+  font-size: 12.5px;
+}
+
+.popupTitle {
+  font-weight: 700;
+  color: var(--dep-deep);
+  margin-block-end: 4px;
+}
+
+.popupMeta {
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+@media (max-width: 767px) {
+  .wrapper,
+  .mapCanvas,
+  .fallbackSurface,
+  .fallbackSvg {
+    min-height: calc(100dvh - 140px);
+  }
+
+  .layerDock {
+    bottom: 76px;
+    inset-inline-end: 12px;
+  }
+}

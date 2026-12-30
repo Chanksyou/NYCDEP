@@ -1,0 +1,251 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pillBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.screenerPill {
+  border: 1px solid var(--border-water);
+  background: var(--surface-card);
+  color: var(--ink-secondary);
+  border-radius: var(--radius-pill);
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.screenerPill:hover {
+  border-color: var(--water-aqua);
+  color: var(--dep-deep);
+}
+
+.screenerPillActive {
+  background: var(--dep-blue);
+  color: var(--ink-inverse);
+  border-color: var(--dep-blue);
+}
+
+.screenerPillActive:hover {
+  color: var(--ink-inverse);
+}
+
+.formCard {
+  background: var(--surface-card);
+  border: 1px solid var(--border-water);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.formTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dep-deep);
+}
+
+.deterministicTag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--dep-blue);
+  background: var(--water-aqua-soft);
+  border: 1px solid rgba(0, 114, 181, 0.22);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.fieldRow {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.input,
+.select {
+  height: 38px;
+  padding-inline: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-water);
+  background: var(--surface-canvas);
+  font-size: 13.5px;
+}
+
+.checkboxGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.checkboxCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-water);
+  background: var(--surface-canvas);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submitButton {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--dep-blue-bright);
+  color: var(--ink-inverse);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submitButton:hover {
+  background: var(--dep-deep);
+}
+
+.verdictCard {
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-water);
+  border-inline-start-width: 5px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.verdictPositive {
+  border-inline-start-color: var(--gi-emerald);
+}
+
+.verdictWarning {
+  border-inline-start-color: var(--flood-amber);
+}
+
+.verdictNeutral {
+  border-inline-start-color: var(--dep-blue);
+}
+
+.verdictTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.verdictHeadline {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--dep-deep);
+}
+
+.ruleStamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--gi-emerald-soft);
+  color: var(--gi-emerald);
+  border: 1px solid rgba(30, 130, 76, 0.25);
+}
+
+.verdictSummary {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.thresholdRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.thresholdChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-pill);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dep-deep);
+}
+
+.stepsList {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.citationRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block-start: 4px;
+}
+
+.citationLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--water-aqua-soft);
+  color: var(--dep-deep);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.citationLink:hover {
+  background: #cceef8;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .checkboxGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -19,8 +19,12 @@ apps/web/out/
 .env.*
 !.env.example
 
-# Raw data dumps (never commit large raw CSVs/GeoJSONs — use trimmed fixtures/)
+# Raw data dumps & runtime cache DBs (never commit large raw CSVs or ephemeral SQLite caches)
 data/raw/
+data/cache/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 *.csv
 *.parquet
 *.geojson
