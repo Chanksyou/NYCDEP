@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+vendor/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -18,6 +19,7 @@ apps/web/out/
 .env
 .env.*
 !.env.example
+.firebaserc
 
 # Raw data dumps & runtime cache DBs (never commit large raw CSVs or ephemeral SQLite caches)
 data/raw/

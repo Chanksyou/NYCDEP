@@ -4,12 +4,18 @@ from __future__ import annotations
 
 import json
 import os
-import sqlite3
 import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
+
+from ._mem_cache import MemoryCacheBackend
+
+try:
+    import sqlite3
+except ImportError:  # Cloud Run minimal python313 base image omits libsqlite3.so.0
+    sqlite3 = None  # type: ignore[assignment]
 
 TTL_30_DAYS = 30 * 24 * 60 * 60
 TTL_24_HOURS = 24 * 60 * 60
@@ -77,12 +83,17 @@ class SQLiteCacheStore:
         resolved = Path(db_path) if db_path is not None else Path(env_path or DEFAULT_CACHE_PATH)
         self._is_memory = str(db_path) == ":memory:"
         self._db_path = ":memory:" if self._is_memory else str(resolved)
-        if not self._is_memory:
-            resolved.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
         self._hits = 0
         self._misses = 0
         self._stale_hits = 0
+        self._mem: MemoryCacheBackend | None = None
+        self._conn: Any = None
+        if sqlite3 is None:
+            self._mem = MemoryCacheBackend()
+            return
+        if not self._is_memory:
+            resolved.parent.mkdir(parents=True, exist_ok=True)
         self._conn = sqlite3.connect(self._db_path, check_same_thread=False)
         self._init_db()
 
@@ -116,10 +127,19 @@ class SQLiteCacheStore:
             self._conn.commit()
 
     def close(self) -> None:
+        if self._mem is not None:
+            self._mem.close()
+            return
         with self._lock:
             self._conn.close()
 
     def get(self, key: str, now: float | None = None) -> CacheEntry | None:
+        if self._mem is not None:
+            hit = self._mem.get(key, now=now)
+            if hit is None:
+                return None
+            return CacheEntry(key=key, source_id=hit[0], payload=hit[1], fetched_at=hit[2],
+                              soft_ttl_seconds=hit[3], hard_ttl_seconds=hit[4], is_stale=hit[5])
         ts = time.time() if now is None else now
         with self._lock:
             row = self._conn.execute(
@@ -154,6 +174,12 @@ class SQLiteCacheStore:
 
     def get_stale_fallback(self, key: str) -> CacheEntry | None:
         """Return even hard-expired cached data for graceful degradation on upstream outage."""
+        if self._mem is not None:
+            hit = self._mem.get_stale_fallback(key)
+            if hit is None:
+                return None
+            return CacheEntry(key=key, source_id=hit[0], payload=hit[1], fetched_at=hit[2],
+                              soft_ttl_seconds=hit[3], hard_ttl_seconds=hit[4], is_stale=True)
         with self._lock:
             row = self._conn.execute(
                 """
@@ -192,6 +218,9 @@ class SQLiteCacheStore:
             else SOURCE_TTLS.get(source_id, TTL_24_HOURS)
         )
         hard = hard_ttl_seconds if hard_ttl_seconds is not None else soft * 4
+        if self._mem is not None:
+            self._mem.set(key, source_id, payload, ts, soft, hard)
+            return
         with self._lock:
             self._conn.execute(
                 """
@@ -212,6 +241,8 @@ class SQLiteCacheStore:
             self._conn.commit()
 
     def get_dataset_updated_at(self, dataset_id: str) -> int | None:
+        if self._mem is not None:
+            return self._mem.get_dataset_updated_at(dataset_id)
         with self._lock:
             row = self._conn.execute(
                 "SELECT rows_updated_at FROM dataset_meta WHERE dataset_id = ?",
@@ -223,6 +254,9 @@ class SQLiteCacheStore:
         self, dataset_id: str, rows_updated_at: int, now: float | None = None
     ) -> None:
         ts = time.time() if now is None else now
+        if self._mem is not None:
+            self._mem.set_dataset_updated_at(dataset_id, rows_updated_at, ts)
+            return
         with self._lock:
             self._conn.execute(
                 """
@@ -238,6 +272,8 @@ class SQLiteCacheStore:
 
     def stats(self) -> dict[str, Any]:
         """Return compact cache telemetry for /healthz and the LL35 Trust Drawer."""
+        if self._mem is not None:
+            return self._mem.stats()
         with self._lock:
             total_row = self._conn.execute("SELECT COUNT(*) FROM cache_entries").fetchone()
             src_rows = self._conn.execute(

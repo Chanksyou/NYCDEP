@@ -61,8 +61,8 @@ All statutory rules (HWAP, Leak Forgiveness, ACP-5/7, USWR, 311 routing) are ver
 
 ## 7. Latest Independent Anti-MyCity Red-Team Evaluation
 
-- **Run ID:** `anti-mycity-20261230T161847Z`
-- **Evaluated At (UTC):** `2026-12-30T16:18:47Z`
+- **Run ID:** `anti-mycity-20261230T164439Z`
+- **Evaluated At (UTC):** `2026-12-30T16:44:39Z`
 - **Evaluator Mode:** `end-to-end-blackbox (rules_engine+knowledge_ai+fixtures)`
 - **Overall Pass Rate:** **55/55 (100.0%)**
 

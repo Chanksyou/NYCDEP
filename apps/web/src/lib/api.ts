@@ -29,7 +29,7 @@ const USE_FIXTURES_ONLY = process.env.NEXT_PUBLIC_USE_FIXTURES === "true";
 async function fetchJsonWithTimeout<T>(
   url: string,
   init?: RequestInit,
-  timeoutMs = 3500,
+  timeoutMs = 12000,
 ): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
